@@ -7,289 +7,780 @@
  *    - id: уникальный идентификатор.
  *    - text: текст вопроса.
  *    - imageUrl: (опционально) ссылка на картинку вида "https://tse2.mm.bing.net/th?q=...&w=640&h=420&c=7".
- *    - options: массив из 4 вариантов ответа.
- *    - correctIndex: число от 0 до 3 (индекс верного ответа в options).
+ *    - options: массив из ровно 4 вариантов ответа.
+ *    - correctIndex: число от 0 до 3 (индекс правильного ответа в options).
+ * При выдаче вопросов через getQuestions() варианты ответов дополнительно перемешиваются случайным образом!
  */
 
 window.QuestionBank = {
   categories: [
-    { id: "ru_cartoons", name: "Любимые мультики", icon: "🧸" },
-    { id: "world_cartoons", name: "Дисней и Пиксар", icon: "🏰" },
-    { id: "bloggers", name: "Блогеры и Ютуб", icon: "📹" },
-    { id: "games", name: "Детские игры", icon: "🎮" },
-    { id: "animals", name: "Мир животных", icon: "🐾" },
-    { id: "fairytales", name: "Добрые сказки", icon: "🧚" },
-    { id: "superheroes", name: "Супергерои", icon: "🦸" },
-    { id: "sweets", name: "Сладости и вкусняшки", icon: "🍭" },
-    { id: "toys", name: "Игрушки", icon: "🪁" },
-    { id: "nature", name: "Природа и погода", icon: "🌈" },
-    { id: "space", name: "Космос и планеты", icon: "🚀" },
-    { id: "dinosaurs", name: "Динозавры", icon: "🦖" },
-    { id: "transport", name: "Машинки и техника", icon: "🚒" },
-    { id: "riddles", name: "Весёлые загадки", icon: "🧩" },
-    { id: "music", name: "Детские песенки", icon: "🎵" },
-    { id: "school", name: "Цвета, фигуры и счёт", icon: "🎨" }
+    { id: "games_main", name: "Популярные игры", icon: "🎮" },
+    { id: "bloggers", name: "Блогеры и стримеры", icon: "📹" },
+    { id: "anime", name: "Аниме и манга", icon: "⚡" },
+    { id: "memes_trends", name: "Мемы и тренды", icon: "🔥" },
+    { id: "music_idols", name: "Музыка и кумиры", icon: "🎧" },
+    { id: "cinema_series", name: "Сериалы и кинохиты", icon: "🍿" },
+    { id: "tech_gadgets", name: "Гаджеты и IT", icon: "📱" },
+    { id: "creepy_horror", name: "Крипипаста и хорроры", icon: "👻" },
+    { id: "school_life", name: "Школьный движ", icon: "🎒" },
+    { id: "cybersport", name: "Киберспорт и стриминг", icon: "🏆" },
+    { id: "space_universe", name: "Наука и Космос", icon: "🚀" },
+    { id: "weird_facts", name: "Невероятные факты", icon: "🧠" }
   ],
 
   items: {
-    ru_cartoons: [
-      { id: "ru1", text: "Как зовут самого умного смешарика в очках, который выглядит как лось?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9B%D0%BE%D1%81%D1%8F%D1%88%20%D0%A1%D0%BC%D0%B5%D1%88%D0%B0%D1%80%D0%B8%D0%BA%D0%B8%20%D0%BC%D1%83%D0%BB%D1%8C%D1%82%D1%84%D0%B8%D0%BB%D1%8C%D0%BC&w=640&h=420&c=7", options: ["Лосяш", "Крош", "Бараш", "Копатыч"], correctIndex: 0 },
-      { id: "ru2", text: "Что кричат Фиксики, когда делают что-то очень хорошо?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%A4%D0%B8%D0%BA%D1%81%D0%B8%D0%BA%D0%B8%20%D0%B6%D0%B5%D1%81%D1%82%20%D1%82%D1%8B%D0%B4%D1%8B%D1%89&w=640&h=420&c=7", options: ["Тыдыщ!", "Ура!", "Поехали!", "Вперёд!"], correctIndex: 0 },
-      { id: "ru3", text: "Как зовут младшего брата Лизы, Розы, Дружка и Гены в мультфильме «Барбоскины»?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9C%D0%B0%D0%BB%D1%8B%D1%88%20%D0%91%D0%B0%D1%80%D0%B1%D0%BE%D1%81%D0%BA%D0%B8%D0%BD%D1%8B%20%D0%BC%D1%83%D0%BB%D1%8C%D1%82%D1%84%D0%B8%D0%BB%D1%8C%D0%BC&w=640&h=420&c=7", options: ["Малыш", "Пушок", "Шарик", "Бобик"], correctIndex: 0 },
-      { id: "ru4", text: "Как зовут всех троих котят в мультфильме «Три кота»?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%A2%D1%80%D0%B8%20%D0%BA%D0%BE%D1%82%D0%B0%20%D0%9A%D0%BE%D1%80%D0%B6%D0%B8%D0%BA%20%D0%9A%D0%B0%D1%80%D0%B0%D0%BC%D0%B5%D0%BB%D1%8C%D0%BA%D0%B0%20%D0%9A%D0%BE%D0%BC%D0%BF%D0%BE%D1%82&w=640&h=420&c=7", options: ["Коржик, Карамелька и Компот", "Пушок, Снежок и Уголёк", "Том, Джерри и Леопольд", "Мурзик, Барсик и Рыжик"], correctIndex: 0 },
-      { id: "ru5", text: "Откуда на Землю прилетел добрый сиреневый Лунтик?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9B%D1%83%D0%BD%D1%82%D0%B8%D0%BA%20%D0%BD%D0%B0%20%D0%BB%D1%83%D0%BD%D0%B5%20%D0%BC%D1%83%D0%BB%D1%8C%D1%82%D1%84%D0%B8%D0%BB%D1%8C%D0%BC&w=640&h=420&c=7", options: ["С Луны", "С Марса", "С Солнца", "С облака"], correctIndex: 0 },
-      { id: "ru6", text: "У кого в лесу жила озорная девочка Маша из мультфильма «Маша и Медведь»?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9C%D0%B0%D1%88%D0%B0%20%D0%B8%20%D0%9C%D0%B5%D0%B4%D0%B2%D0%B5%D0%B4%D1%8C%20%D1%83%20%D0%B4%D0%BE%D0%BC%D0%B0&w=640&h=420&c=7", options: ["У Медведя", "У Волка", "У Зайца", "У Белки"], correctIndex: 0 },
-      { id: "ru7", text: "Как зовут кота из Простоквашино, который очень любил пить молоко и играть на гитаре?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9A%D0%BE%D1%82%20%D0%9C%D0%B0%D1%82%D1%80%D0%BE%D1%81%D0%BA%D0%B8%D0%BD%20%D0%9F%D1%80%D0%BE%D1%81%D1%82%D0%BE%D0%BA%D0%B2%D0%B0%D1%88%D0%B8%D0%BD%D0%BE&w=640&h=420&c=7", options: ["Матроскин", "Леопольд", "Базилио", "Гав"], correctIndex: 0 },
-      { id: "ru8", text: "Какой герой с большими ушами очень любит апельсины и дружит с крокодилом Геной?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%A7%D0%B5%D0%B1%D1%83%D1%80%D0%B0%D1%88%D0%BA%D0%B0%20%D1%81%20%D0%B0%D0%BF%D0%B5%D0%BB%D1%8C%D1%81%D0%B8%D0%BD%D0%B0%D0%BC%D0%B8&w=640&h=420&c=7", options: ["Чебурашка", "Винни-Пух", "Пятачок", "Домовёнок Кузя"], correctIndex: 0 },
-      { id: "ru9", text: "В какой цвет окрашен весёлый кролик Крош из «Смешариков»?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9A%D1%80%D0%BE%D1%88%20%D0%A1%D0%BC%D0%B5%D1%88%D0%B0%D1%80%D0%B8%D0%BA%D0%B8&w=640&h=420&c=7", options: ["Голубой", "Розовый", "Жёлтый", "Зелёный"], correctIndex: 0 },
-      { id: "ru10", text: "Как зовут лучшего друга медвежонка Кеши в мультфильме «Ми-ми-мишки»?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%91%D0%B5%D0%BB%D0%B0%D1%8F%20%D1%82%D1%83%D1%87%D0%BA%D0%B0%20%D0%9C%D0%B8%D0%BC%D0%B8%D0%BC%D0%B8%D1%88%D0%BA%D0%B8&w=640&h=420&c=7", options: ["Белая Тучка", "Лисичка", "Цыпа", "Саня"], correctIndex: 0 },
-      { id: "ru11", text: "В какую школу приехали учиться юные волшебницы Алёнка, Варя, Маша и Снежка?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%A1%D0%BA%D0%B0%D0%B7%D0%BE%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BF%D0%B0%D1%82%D1%80%D1%83%D0%BB%D1%8C%20%D0%B4%D0%B5%D0%B2%D0%BE%D1%87%D0%BA%D0%B8&w=640&h=420&c=7", options: ["В волшебный колледж в городе Мышкин", "В школу роботов", "В лесную академию", "В морской лицей"], correctIndex: 0 },
-      { id: "ru12", text: "Что больше всего на свете любит кушать Винни-Пух?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%92%D0%B8%D0%BD%D0%BD%D0%B8%20%D0%9F%D1%83%D1%85%20%D0%B5%D1%81%D1%82%20%D0%BC%D0%B5%D0%B4&w=640&h=420&c=7", options: ["Сладкий мёд", "Солёные огурцы", "Капусту", "Морковку"], correctIndex: 0 }
-    ],
-
-    world_cartoons: [
-      { id: "wc1", text: "Как зовут мальчика, который возглавляет команду смелых щенков в «Щенячьем патруле»?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%A0%D0%B0%D0%B9%D0%B4%D0%B5%D1%80%20%D0%A9%D0%B5%D0%BD%D1%8F%D1%87%D0%B8%D0%B9%20%D0%BF%D0%B0%D1%82%D1%80%D1%83%D0%BB%D1%8C&w=640&h=420&c=7", options: ["Райдер", "Маршал", "Гонщик", "Крепыш"], correctIndex: 0 },
-      { id: "wc2", text: "Какой щенок из «Щенячьего патруля» работает пожарным и носит красную каску?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9C%D0%B0%D1%80%D1%88%D0%B0%D0%BB%20%D0%A9%D0%B5%D0%BD%D1%8F%D1%87%D0%B8%D0%B9%20%D0%BF%D0%B0%D1%82%D1%80%D1%83%D0%BB%D1%8C%20%D0%B4%D0%B0%D0%BB%D0%BC%D0%B0%D1%82%D0%B8%D0%BD%D0%B5%D1%86&w=640&h=420&c=7", options: ["Маршал", "Зума", "Рокки", "Скай"], correctIndex: 0 },
-      { id: "wc3", text: "Как зовут весёлого живого снеговика из мультфильма «Холодное сердце»?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9E%D0%BB%D0%B0%D1%84%20%D1%81%D0%BD%D0%B5%D0%B3%D0%BE%D0%B2%D0%B8%D0%BA%20%D0%A5%D0%BE%D0%BB%D0%BE%D0%B4%D0%BD%D0%BE%D0%B5%20%D1%81%D0%B5%D1%80%D0%B4%D1%86%D0%B5&w=640&h=420&c=7", options: ["Олаф", "Свен", "Кристофф", "Ханс"], correctIndex: 0 },
-      { id: "wc4", text: "В кого превращается Маринетт, когда спасает Париж от злодеев?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9B%D0%B5%D0%B4%D0%B8%20%D0%91%D0%B0%D0%B3%20%D0%BC%D1%83%D0%BB%D1%8C%D1%82%D1%84%D0%B8%D0%BB%D1%8C%D0%BC&w=640&h=420&c=7", options: ["В Леди Баг", "В Супер-Кошку", "В Пчёлку", "В Лисичку"], correctIndex: 0 },
-      { id: "wc5", text: "Какого цвета весёлые миньоны, которые обожают бананы?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9C%D0%B8%D0%BD%D1%8C%D0%BE%D0%BD%D1%8B%20%D1%81%20%D0%B1%D0%B0%D0%BD%D0%B0%D0%BD%D0%B0%D0%BC%D0%B8&w=640&h=420&c=7", options: ["Жёлтого", "Синего", "Красного", "Зелёного"], correctIndex: 0 },
-      { id: "wc6", text: "Какая маленькая рыбка потерялась в огромном океане в мультфильме «В поисках Немо»?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%A0%D1%8B%D0%B1%D0%BA%D0%B0%20%D0%9D%D0%B5%D0%BC%D0%BE%20%D1%80%D1%8B%D0%B1%D0%B0-%D0%BA%D0%BB%D0%BE%D1%83%D0%BD&w=640&h=420&c=7", options: ["Рыба-клоун Немо", "Акула Брюс", "Кит Бейли", "Черепаха Краш"], correctIndex: 0 },
-      { id: "wc7", text: "Какой номер написан на борту красной гоночной машинки Молнии Маккуина?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9C%D0%BE%D0%BB%D0%BD%D0%B8%D1%8F%20%D0%9C%D0%B0%D0%BA%D0%BA%D1%83%D0%B8%D0%BD%20%D0%A2%D0%B0%D1%87%D0%BA%D0%B8%2095&w=640&h=420&c=7", options: ["95", "1", "10", "77"], correctIndex: 0 },
-      { id: "wc8", text: "Как зовут младшего брата Свинки Пеппы, который обожает своего игрушечного динозавра?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%94%D0%B6%D0%BE%D1%80%D0%B4%D0%B6%20%D0%A1%D0%B2%D0%B8%D0%BD%D0%BA%D0%B0%20%D0%9F%D0%B5%D0%BF%D0%BF%D0%B0%20%D1%81%20%D0%B4%D0%B8%D0%BD%D0%BE%D0%B7%D0%B0%D0%B2%D1%80%D0%BE%D0%BC&w=640&h=420&c=7", options: ["Джордж", "Дэнни", "Педро", "Ричард"], correctIndex: 0 },
-      { id: "wc9", text: "Кто лучший друг большого зелёного великана Шрека, который никогда не замолкает?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9E%D1%81%D0%B5%D0%BB%20%D0%B8%D0%B7%20%D0%A8%D1%80%D0%B5%D0%BA%D0%B0&w=640&h=420&c=7", options: ["Говорящий Осёл", "Серый Волк", "Дракон", "Пиноккио"], correctIndex: 0 },
-      { id: "wc10", text: "Как зовут львёнка, который стал настоящим королём саванны в мультфильме «Король Лев»?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%A1%D0%B8%D0%BC%D0%B1%D0%B0%20%D0%BB%D1%8C%D0%B2%D0%B5%D0%BD%D0%BE%D0%BA%20%D0%9A%D0%BE%D1%80%D0%BE%D0%BB%D1%8C%20%D0%9B%D0%B5%D0%B2&w=640&h=420&c=7", options: ["Симба", "Тимон", "Пумба", "Зазу"], correctIndex: 0 },
-      { id: "wc11", text: "Кто является главным героем мультфильма «Губка Боб Квадратные Штаны»?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%93%D1%83%D0%B1%D0%BA%D0%B0%20%D0%91%D0%BE%D0%B1%20%D0%9A%D0%B2%D0%B0%D0%B4%D1%80%D0%B0%D1%82%D0%BD%D1%8B%D0%B5%20%D0%A8%D1%82%D0%B0%D0%BD%D1%8B&w=640&h=420&c=7", options: ["Жёлтая морская губка", "Розовая морская звезда", "Осьминог", "Краб"], correctIndex: 0 },
-      { id: "wc12", text: "Какая диснеевская принцесса обладала невероятно длинными волшебными золотыми волосами?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%A0%D0%B0%D0%BF%D1%83%D0%BD%D1%86%D0%B5%D0%BB%D1%8C%20%D0%BF%D1%80%D0%B8%D0%BD%D1%86%D0%B5%D1%81%D1%81%D0%B0%20%D0%94%D0%B8%D1%81%D0%BD%D0%B5%D0%B9&w=640&h=420&c=7", options: ["Рапунцель", "Золушка", "Белоснежка", "Ариэль"], correctIndex: 0 }
+    games_main: [
+      {
+        id: "gm1",
+        text: "Какой самый редкий и прочный материал для крафта брони и инструментов был добавлен в Minecraft после алмазов?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Minecraft+netherite+armor+ingot&w=640&h=420&c=7",
+        options: ["Обсидиан", "Незерит", "Кварц Края", "Платина"],
+        correctIndex: 1
+      },
+      {
+        id: "gm2",
+        text: "Какая внутриигровая валюта используется для покупки скинов и анимаций на платформе Roblox?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Roblox+Robux+currency+logo&w=640&h=420&c=7",
+        options: ["V-Bucks", "Minecoins", "Робуксы (Robux)", "Stars"],
+        correctIndex: 2
+      },
+      {
+        id: "gm3",
+        text: "Какой легендарный боец в Brawl Stars способен становиться полностью невидимым для противников с помощью своей Супер-способности?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Brawl+Stars+Leon+legendary+brawler&w=640&h=420&c=7",
+        options: ["Леон", "Кроу (Ворон)", "Спайк", "Сэнди"],
+        correctIndex: 0
+      },
+      {
+        id: "gm4",
+        text: "Какой регион, вдохновленный культурой Японии и управляемый Электро Архонтом Райдэн, представлен в Genshin Impact?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Genshin+Impact+Inazuma+city&w=640&h=420&c=7",
+        options: ["Мондштадт", "Сумеру", "Ли Юэ", "Инадзума"],
+        correctIndex: 3
+      },
+      {
+        id: "gm5",
+        text: "Какой популярный снайперский нож в Counter-Strike 2 и Standoff 2 славится изогнутым лезвием в форме когтя хищной птицы?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Karambit+knife+CS2+Standoff+2&w=640&h=420&c=7",
+        options: ["Керамбит", "Бабочка", "Кунай", "Скелетный нож"],
+        correctIndex: 0
+      },
+      {
+        id: "gm6",
+        text: "В какой популярной «королевской битве» (Battle Royale) игроки десантируются из летящего боевого автобуса и могут возводить стены и рампы прямо в бою?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Fortnite+battle+bus+island&w=640&h=420&c=7",
+        options: ["PUBG Mobile", "Apex Legends", "Fortnite", "Free Fire"],
+        correctIndex: 2
+      },
+      {
+        id: "gm7",
+        text: "Какой элемент питания в Minecraft используется в виде пыли для создания логических схем, ловушек и автоматических ферм?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Minecraft+redstone+wire+dust&w=640&h=420&c=7",
+        options: ["Светокамень", "Редстоун (Красная пыль)", "Лазурит", "Медная проволока"],
+        correctIndex: 1
+      },
+      {
+        id: "gm8",
+        text: "Как в игре Brawl Stars называется режим 3 на 3, где команды соревнуются за удержание кристального колодца и должны собрать 10 кристаллов?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Brawl+Stars+Gem+Grab+mode&w=640&h=420&c=7",
+        options: ["Ограбление", "Броулбол", "Захват кристаллов", "Нокаут"],
+        correctIndex: 2
+      }
     ],
 
     bloggers: [
-      { id: "bl1", text: "Как зовут самого популярного русскоязычного блогера, который снимает челленджи с бумагой и картоном?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%92%D0%BB%D0%B0%D0%B4%20%D0%904%20%D0%91%D1%83%D0%BC%D0%B0%D0%B3%D0%B0%20%D0%B1%D0%BB%D0%BE%D0%B3%D0%B5%D1%80&w=640&h=420&c=7", options: ["Влад А4 (Бумага)", "Компот", "Поззи", "ЕвгенБро"], correctIndex: 0 },
-      { id: "bl2", text: "Как зовут одного из старейших друзей Влада А4 по команде, чьё прозвище похоже на деталь конструктора или клоуна?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%93%D0%BB%D0%B5%D0%BD%D1%82%20%D0%B8%20%D0%9A%D0%BE%D0%B1%D1%8F%D0%BA%D0%BE%D0%B2%20%D0%904&w=640&h=420&c=7", options: ["Глент (или Кобяков)", "ДимДимыч", "Симба", "Фиксай"], correctIndex: 0 },
-      { id: "bl3", text: "Как зовут знаменитых маленьких блогеров брата и сестру, у которых десятки миллионов подписчиков по всему миру?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%92%D0%BB%D0%B0%D0%B4%20%D0%B8%20%D0%9D%D0%B8%D0%BA%D0%B8%20%D0%B1%D0%BB%D0%BE%D0%B3%D0%B5%D1%80%D1%8B%20%D0%B4%D0%B5%D1%82%D0%B8&w=640&h=420&c=7", options: ["Влад и Ники (Vlad and Niki)", "Саша и Маша", "Биба и Боба", "Чук и Гек"], correctIndex: 0 },
-      { id: "bl4", text: "Какая маленькая девочка-блогер прославилась весёлыми видео со своим папой и песней «Улыбайся»?", imageUrl: "https://tse2.mm.bing.net/th?q=Like%20Nastya%20%D0%9B%D0%B0%D0%B9%D0%BA%20%D0%9D%D0%B0%D1%81%D1%82%D1%8F%20%D0%B1%D0%BB%D0%BE%D0%B3%D0%B5%D1%80&w=640&h=420&c=7", options: ["Лайк Настя (Like Nastya)", "Мистер Макс", "Вика Шоу", "Алиса"], correctIndex: 0 },
-      { id: "bl5", text: "Какой популярный блогер по игре Minecraft носит никнейм, который звучит как вкусный напиток из ягод?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9A%D0%BE%D0%BC%D0%BF%D0%BE%D1%82%20%D0%BC%D0%B0%D0%B9%D0%BD%D0%BA%D1%80%D0%B0%D1%84%D1%82%20%D0%B1%D0%BB%D0%BE%D0%B3%D0%B5%D1%80&w=640&h=420&c=7", options: ["Компот (Роман Компот)", "Лимонад", "Кисель", "Морс"], correctIndex: 0 },
-      { id: "bl6", text: "Как зовут зарубежного блогера, который устраивает самые масштабные челленджи и дарит острова и машины?", imageUrl: "https://tse2.mm.bing.net/th?q=MrBeast%20%D0%9C%D0%B8%D1%81%D1%82%D0%B5%D1%80%20%D0%91%D0%B8%D1%81%D1%82%20%D0%B1%D0%BB%D0%BE%D0%B3%D0%B5%D1%80&w=640&h=420&c=7", options: ["Мистер Бист (MrBeast)", "ПьюДиПай", "Робзи", "Аид"], correctIndex: 0 },
-      { id: "bl7", text: "Во что чаще всего играют блогеры Поззи (Pozzi) и Робзи (Robzi) на своих каналах?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%A0%D0%BE%D0%B1%D0%BB%D0%BE%D0%BA%D1%81%20%D0%B8%20%D0%91%D1%80%D0%B0%D0%B2%D0%BB%20%D0%A1%D1%82%D0%B0%D1%80%D1%81%20%D0%B8%D0%B3%D1%80%D0%B0&w=640&h=420&c=7", options: ["В Roblox и Brawl Stars", "В шахматы", "В прятки на улице", "В крестики-нолики"], correctIndex: 0 },
-      { id: "bl8", text: "Какую награду присылает YouTube блогеру, когда он набирает 1 миллион подписчиков?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%97%D0%BE%D0%BB%D0%BE%D1%82%D0%B0%D1%8F%20%D0%BA%D0%BD%D0%BE%D0%BF%D0%BA%D0%B0%20%D0%AE%D1%82%D1%83%D0%B1%20%D0%BD%D0%B0%D0%B3%D1%80%D0%B0%D0%B4%D0%B0&w=640&h=420&c=7", options: ["Золотую кнопку", "Шоколадную медаль", "Бумажную корону", "Волшебную палочку"], correctIndex: 0 },
-      { id: "bl9", text: "А какую кнопку получает блогер на YouTube за первые 100 тысяч подписчиков?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%A1%D0%B5%D1%80%D0%B5%D0%B1%D1%80%D1%8F%D0%BD%D0%B0%D1%8F%20%D0%BA%D0%BD%D0%BE%D0%BF%D0%BA%D0%B0%20%D0%AE%D1%82%D1%83%D0%B1&w=640&h=420&c=7", options: ["Серебряную кнопку", "Деревянную кнопку", "Стеклянную кнопку", "Пластиковую кнопку"], correctIndex: 0 },
-      { id: "bl10", text: "Какого цвета значок с треугольничком у приложения YouTube?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9B%D0%BE%D0%B3%D0%BE%D1%82%D0%B8%D0%BF%20YouTube%20%D0%BA%D1%80%D0%B0%D1%81%D0%BD%D1%8B%D0%B9&w=640&h=420&c=7", options: ["Красного с белым", "Зелёного с жёлтым", "Фиолетового", "Оранжевого"], correctIndex: 0 },
-      { id: "bl11", text: "Что зрители обычно ставят под видео блогера, если ролик им очень понравился?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9B%D0%B0%D0%B9%D0%BA%20%D0%BF%D0%B0%D0%BB%D0%B5%D1%86%20%D0%B2%D0%B2%D0%B5%D1%80%D1%85%20%D0%B8%D0%BA%D0%BE%D0%BD%D0%BA%D0%B0&w=640&h=420&c=7", options: ["Лайк (палец вверх)", "Двойку в дневник", "Кляксу", "Будильник"], correctIndex: 0 },
-      { id: "bl12", text: "На какую иконку нужно нажать на канале блогера, чтобы не пропускать его новые видео?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9A%D0%BE%D0%BB%D0%BE%D0%BA%D0%BE%D0%BB%D1%8C%D1%87%D0%B8%D0%BA%20%D0%BF%D0%BE%D0%B4%D0%BF%D0%B8%D1%81%D0%BA%D0%B0%20%D1%8E%D1%82%D1%83%D0%B1&w=640&h=420&c=7", options: ["На колокольчик", "На зонтик", "На чайник", "На ботинок"], correctIndex: 0 }
+      {
+        id: "bl1",
+        text: "Кто стал первым индивидуальным создателем контента на YouTube, преодолевшим рубеж в 300+ миллионов подписчиков благодаря масштабным челленджам?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=MrBeast+Jimmy+Donaldson+youtube&w=640&h=420&c=7",
+        options: ["PewDiePie", "MrBeast (Джимми)", "IShowSpeed", "Markiplier"],
+        correctIndex: 1
+      },
+      {
+        id: "bl2",
+        text: "Какой блогер выпускает масштабные развлекательные ролики со своей командой (Глент, Марк, Риви) и открыл сеть пиццерий «А4 Пицца»?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Vlad+A4+Bumaga+youtube&w=640&h=420&c=7",
+        options: ["Влад Бумага (А4)", "Эдисон Перец", "ЕвгенБро", "TheBrianMaps"],
+        correctIndex: 0
+      },
+      {
+        id: "bl3",
+        text: "Какой российский стример и блогер известен совместными стримами, автоколлекцией, брендингом «Buster» и созданием киберспортивной команды GUN5?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Buster+Slava+streamer+twitch&w=640&h=420&c=7",
+        options: ["Зубарев", "Бустер (Слава)", "Evelone", "Nix"],
+        correctIndex: 1
+      },
+      {
+        id: "bl4",
+        text: "Один из старейших и самых позитивных летсплейщиков рунета, чей фирменный лозунг начинается со слов «Привет друзья, с вами...»?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Kuplinov+Play+youtube+gamer&w=640&h=420&c=7",
+        options: ["Мармок", "Куплинов (Kuplinov ► Play)", "Винди31", "Поззи"],
+        correctIndex: 1
+      },
+      {
+        id: "bl5",
+        text: "Какой зарубежный стример прославился своими экспрессивными реакциями, лаем, фанатской преданностью Криштиану Роналду и поездками по миру?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=IShowSpeed+streamer+cristiano+ronaldo&w=640&h=420&c=7",
+        options: ["Kai Cenat", "xQc", "IShowSpeed (Даррен)", "Adin Ross"],
+        correctIndex: 2
+      },
+      {
+        id: "bl6",
+        text: "Какой ютубер снял популярнейший веб-фильм «Последняя кнопка» и много лет создавал скетчи с персонажами Оливией и Ботаном?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=TheBrianMaps+Maxim+Tarasenko&w=640&h=420&c=7",
+        options: ["TheBrianMaps (Брайн Мапс)", "Ивангай", "ЯнГо", "Данкар"],
+        correctIndex: 0
+      },
+      {
+        id: "bl7",
+        text: "Какой популярный Minecraft-ютубер возглавляет клан «Наркоманов Петровичей» и известен по сюжетным летсплеям с Катей и Херейдом?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=EdisonPts+Eduard+Perets+minecraft&w=640&h=420&c=7",
+        options: ["FixEye", "Компот", "EdisonPts (Эдисон)", "Аид"],
+        correctIndex: 2
+      },
+      {
+        id: "bl8",
+        text: "Какой стример из Китая стал интернет-сенсацией благодаря обзорам фильмов, стримам кулинарии и выражению «пельмени сами себя не съедят»?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Zubarefff+Alexander+streamer&w=640&h=420&c=7",
+        options: ["Папич", "Зубарев (Zubarefff)", "Хесус", "Пчелкин"],
+        correctIndex: 1
+      }
     ],
 
-    games: [
-      { id: "gm1", text: "В какой знаменитой игре весь мир, деревья и дома состоят из квадратных кубиков и блоков?", imageUrl: "https://tse2.mm.bing.net/th?q=Minecraft%20%D0%B8%D0%B3%D1%80%D0%B0%20%D1%81%D0%BA%D1%80%D0%B8%D0%BD%D1%88%D0%BE%D1%82&w=640&h=420&c=7", options: ["Minecraft (Майнкрафт)", "Тетрис", "Шашки", "Прятки"], correctIndex: 0 },
-      { id: "gm2", text: "Какое зелёное существо в Minecraft бесшумно подкрадывается к игроку и взрывается с шипением?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9A%D1%80%D0%B8%D0%BF%D0%B5%D1%80%20%D0%9C%D0%B0%D0%B9%D0%BD%D0%BA%D1%80%D0%B0%D1%84%D1%82%20%D0%B7%D0%B5%D0%BB%D0%B5%D0%BD%D1%8B%D0%B9&w=640&h=420&c=7", options: ["Крипер", "Зомби", "Скелет", "Паук"], correctIndex: 0 },
-      { id: "gm3", text: "Как зовут стандартного главного героя в голубой футболке в игре Minecraft?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%A1%D1%82%D0%B8%D0%B2%20%D0%9C%D0%B0%D0%B9%D0%BD%D0%BA%D1%80%D0%B0%D1%84%D1%82%20%D0%BF%D0%B5%D1%80%D1%81%D0%BE%D0%BD%D0%B0%D0%B6&w=640&h=420&c=7", options: ["Стив", "Марио", "Соник", "Леон"], correctIndex: 0 },
-      { id: "gm4", text: "В какой игровой платформе можно играть в тысячи разных режимов: от паркура (Обби) до симуляторов питомцев?", imageUrl: "https://tse2.mm.bing.net/th?q=Roblox%20%D0%B8%D0%B3%D1%80%D0%B0%20%D0%BF%D0%B5%D1%80%D1%81%D0%BE%D0%BD%D0%B0%D0%B6%D0%B8&w=640&h=420&c=7", options: ["Roblox (Роблокс)", "Сапёр", "Косынка", "Змейка"], correctIndex: 0 },
-      { id: "gm5", text: "Как называются разноцветные космонавты в игре, где нужно вычислить предателя (Импостера) на корабле?", imageUrl: "https://tse2.mm.bing.net/th?q=Among%20Us%20%D1%80%D0%B0%D0%B7%D0%BD%D0%BE%D1%86%D0%B2%D0%B5%D1%82%D0%BD%D1%8B%D0%B5%20%D1%87%D0%B5%D0%BB%D0%BE%D0%B2%D0%B5%D1%87%D0%BA%D0%B8&w=640&h=420&c=7", options: ["Амонг Ас (Among Us)", "Смурфики", "Фиксики", "Миньоны"], correctIndex: 0 },
-      { id: "gm6", text: "Кто этот супербыстрый синий ёжик из видеоигр, который собирает золотые колечки?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%95%D0%B6%D0%B8%D0%BA%20%D0%A1%D0%BE%D0%BD%D0%B8%D0%BA%20%D0%B1%D0%B5%D0%B6%D0%B8%D1%82%20%D0%BA%D0%BE%D0%BB%D1%8C%D1%86%D0%B0&w=640&h=420&c=7", options: ["Соник", "Пикачу", "Марио", "Крэш"], correctIndex: 0 },
-      { id: "gm7", text: "Как зовут усатого водопроводчика в красной кепке, который спасает Принцессу Пич?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%A1%D1%83%D0%BF%D0%B5%D1%80%20%D0%9C%D0%B0%D1%80%D0%B8%D0%BE%20%D0%BF%D0%B5%D1%80%D1%81%D0%BE%D0%BD%D0%B0%D0%B6&w=640&h=420&c=7", options: ["Супер Марио", "Луиджи", "Варио", "Боузер"], correctIndex: 0 },
-      { id: "gm8", text: "Какой боец в игре Brawl Stars выглядит как живой зелёный кактус и кидается колючками?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%A1%D0%BF%D0%B0%D0%B9%D0%BA%20%D0%91%D1%80%D0%B0%D0%B2%D0%BB%20%D0%A1%D1%82%D0%B0%D1%80%D1%81%20%D0%BA%D0%B0%D0%BA%D1%82%D1%83%D1%81&w=640&h=420&c=7", options: ["Спайк", "Шелли", "Эль Примо", "Кольт"], correctIndex: 0 },
-      { id: "gm9", text: "Чем стреляли сердитые птички (Angry Birds) по крепостям зелёных свинок?", imageUrl: "https://tse2.mm.bing.net/th?q=Angry%20Birds%20%D0%BF%D1%82%D0%B8%D1%87%D0%BA%D0%B8%20%D0%BD%D0%B0%20%D1%80%D0%BE%D0%B3%D0%B0%D1%82%D0%BA%D0%B5&w=640&h=420&c=7", options: ["Самими собой из большой рогатки", "Водяными пистолетами", "Снежками", "Подушками"], correctIndex: 0 },
-      { id: "gm10", text: "Какого цвета милый покемон Пикачу, который умеет бить молниями?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9F%D0%B8%D0%BA%D0%B0%D1%87%D1%83%20%D0%BF%D0%BE%D0%BA%D0%B5%D0%BC%D0%BE%D0%BD%20%D0%B6%D0%B5%D0%BB%D1%82%D1%8B%D0%B9&w=640&h=420&c=7", options: ["Ярко-жёлтого", "Синего", "Зелёного", "Фиолетового"], correctIndex: 0 },
-      { id: "gm11", text: "От кого убегает мальчик с баллончиком краски по рельсам поездов в игре Subway Surfers?", imageUrl: "https://tse2.mm.bing.net/th?q=Subway%20Surfers%20%D0%B8%D0%B3%D1%80%D0%B0%20%D0%B1%D0%B5%D0%B3%20%D0%BF%D0%BE%20%D1%80%D0%B5%D0%BB%D1%8C%D1%81%D0%B0%D0%BC&w=640&h=420&c=7", options: ["От охранника с собакой", "От динозавра", "От привидения", "От робота"], correctIndex: 0 },
-      { id: "gm12", text: "Кто помогает защищать дом от зомби на лужайке в игре «Plants vs. Zombies»?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%BF%D1%80%D0%BE%D1%82%D0%B8%D0%B2%20%D0%97%D0%BE%D0%BC%D0%B1%D0%B8%20%D0%B3%D0%BE%D1%80%D0%BE%D1%85%D0%BE%D1%81%D1%82%D1%80%D0%B5%D0%BB%20%D0%BF%D0%BE%D0%B4%D1%81%D0%BE%D0%BB%D0%BD%D1%83%D1%85&w=640&h=420&c=7", options: ["Волшебные боевые растения и цветы", "Космические корабли", "Гоночные машинки", "Рыцари"], correctIndex: 0 }
+    anime: [
+      {
+        id: "an1",
+        text: "Какое «дыхание» и стиль меча изначально освоил Тандзиро Камадо под руководством Сакондзи Урокодаки в «Клинке, рассекающем демонов»?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Demon+Slayer+Tanjiro+water+breathing&w=640&h=420&c=7",
+        options: ["Дыхание Пламени", "Дыхание Грома", "Дыхание Воды", "Дыхание Солнца"],
+        correctIndex: 2
+      },
+      {
+        id: "an2",
+        text: "Как зовут сильнейшего мага в аниме «Магическая битва» (Jujutsu Kaisen), который носит черную повязку на глазах и владеет техникой «Бесконечность»?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Satoru+Gojo+Jujutsu+Kaisen+eyes&w=640&h=420&c=7",
+        options: ["Сукуна", "Сатору Годжо", "Мегуми Фушигуро", "Юдзи Итадори"],
+        correctIndex: 1
+      },
+      {
+        id: "an3",
+        text: "Какую мечту с самого детства повторял Наруто Узумаки, стремясь заслужить признание всех жителей Деревни Скрытого Листа?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Naruto+Uzumaki+Hokage+dream&w=640&h=420&c=7",
+        options: ["Стать Хокаге", "Найти сокровище Ван-Пис", "Победить Орочимару", "Вступить в Анбу"],
+        correctIndex: 0
+      },
+      {
+        id: "an4",
+        text: "Какими свойствами обладает тело Манки Д. Луффи из «Ван-Пис» после того, как он съел Дьявольский фрукт Гому Гому но Ми?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Luffy+One+Piece+stretching+rubber&w=640&h=420&c=7",
+        options: ["Свойствами стали", "Свойствами резины", "Свойствами огня", "Свойствами льда"],
+        correctIndex: 1
+      },
+      {
+        id: "an5",
+        text: "Как зовут главного героя «Атаки титанов», который поклялся уничтожить всех титанов после падения Стены Мария?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Attack+on+Titan+Eren+Yeager&w=640&h=420&c=7",
+        options: ["Леви Аккерман", "Армин Арлерт", "Эрвин Смит", "Эрен Йегер"],
+        correctIndex: 3
+      },
+      {
+        id: "an6",
+        text: "Какой предмет нашел школьник Лайт Ягами, позволяющий уничтожать любого человека, зная его лицо и имя?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Death+Note+Ryuk+Light+Yagami&w=640&h=420&c=7",
+        options: ["Тетрадь смерти", "Зеркало духов", "Клинок душ", "Амулет синигами"],
+        correctIndex: 0
+      },
+      {
+        id: "an7",
+        text: "Какое прозвище носит охотник на демонов Денджи из популярного аниме, чьи конечности и голова превращаются в пилы?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Chainsaw+Man+Denji+chainsaw&w=640&h=420&c=7",
+        options: ["Человек-Топор", "Человек-Бензопила", "Стальной Охотник", "Макима-бот"],
+        correctIndex: 1
+      },
+      {
+        id: "an8",
+        text: "Какой супергерой побеждает любых монстров и злодеев ровно одним ударом кулака, страдая от скуки?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=One+Punch+Man+Saitama+punch&w=640&h=420&c=7",
+        options: ["Генос", "Гароу", "Сайтама", "Бласт"],
+        correctIndex: 2
+      }
     ],
 
-    animals: [
-      { id: "an1", text: "У какого африканского животного самая длинная шея на планете, чтобы доставать листочки с высоких веток?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%96%D0%B8%D1%80%D0%B0%D1%84%20%D0%B2%20%D1%81%D0%B0%D0%B2%D0%B0%D0%BD%D0%BD%D0%B5&w=640&h=420&c=7", options: ["У жирафа", "У бегемота", "У крокодила", "У зебры"], correctIndex: 0 },
-      { id: "an2", text: "Какое сухопутное животное самое большое, тяжёлое и имеет длинный хобот вместо носа?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%90%D1%84%D1%80%D0%B8%D0%BA%D0%B0%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%D0%BB%D0%BE%D0%BD%20%D1%81%20%D1%85%D0%BE%D0%B1%D0%BE%D1%82%D0%BE%D0%BC&w=640&h=420&c=7", options: ["Слон", "Носорог", "Лев", "Медведь"], correctIndex: 0 },
-      { id: "an3", text: "Какая птица носит чёрно-белый «фрак», не умеет летать, но отлично плавает в ледяной воде?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9F%D0%B8%D0%BD%D0%B3%D0%B2%D0%B8%D0%BD%20%D0%BD%D0%B0%20%D0%BB%D1%8C%D0%B4%D0%B8%D0%BD%D0%B5&w=640&h=420&c=7", options: ["Пингвин", "Попугай", "Орёл", "Воробей"], correctIndex: 0 },
-      { id: "an4", text: "Какое австралийское животное умеет высоко прыгать и носит своего малыша в сумке на животе?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9A%D0%B5%D0%BD%D0%B3%D1%83%D1%80%D1%83%20%D1%81%20%D0%B4%D0%B5%D1%82%D0%B5%D0%BD%D1%8B%D1%88%D0%B5%D0%BC%20%D0%B2%20%D1%81%D1%83%D0%BC%D0%BA%D0%B5&w=640&h=420&c=7", options: ["Кенгуру", "Панда", "Лиса", "Волк"], correctIndex: 0 },
-      { id: "an5", text: "Кто из обитателей океана является самым огромным животным на всей планете Земля?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%A1%D0%B8%D0%BD%D0%B8%D0%B9%20%D0%BA%D0%B8%D1%82%20%D0%B2%20%D0%BE%D0%BA%D0%B5%D0%B0%D0%BD%D0%B5&w=640&h=420&c=7", options: ["Синий кит", "Медуза", "Морской конёк", "Краб"], correctIndex: 0 },
-      { id: "an6", text: "Какой пушистый чёрно-белый медведь живёт в Китае и целый день жуёт зелёный бамбук?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%91%D0%BE%D0%BB%D1%8C%D1%88%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BD%D0%B4%D0%B0%20%D0%B5%D1%81%D1%82%20%D0%B1%D0%B0%D0%BC%D0%B1%D1%83%D0%BA&w=640&h=420&c=7", options: ["Большая панда", "Бурый медведь", "Белый медведь", "Коала"], correctIndex: 0 },
-      { id: "an7", text: "Кто носит свой крепкий домик-панцирь прямо у себя на спине и очень медленно ползает?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%A7%D0%B5%D1%80%D0%B5%D0%BF%D0%B0%D1%85%D0%B0%20%D0%BD%D0%B0%20%D1%82%D1%80%D0%B0%D0%B2%D0%B5&w=640&h=420&c=7", options: ["Черепаха", "Лягушка", "Ящерица", "Белка"], correctIndex: 0 },
-      { id: "an8", text: "Какое полосатое насекомое собирает нектар с цветов и делает для нас сладкий мёд?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9F%D1%87%D0%B5%D0%BB%D0%B0%20%D0%BD%D0%B0%20%D1%86%D0%B2%D0%B5%D1%82%D0%BA%D0%B5&w=640&h=420&c=7", options: ["Пчела", "Комар", "Муха", "Кузнечик"], correctIndex: 0 },
-      { id: "an9", text: "В кого превращается маленькая гусеница после того, как посидит в коконе?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9A%D1%80%D0%B0%D1%81%D0%B8%D0%B2%D0%B0%D1%8F%20%D0%B1%D0%B0%D0%B1%D0%BE%D1%87%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D1%86%D0%B2%D0%B5%D1%82%D0%BA%D0%B5&w=640&h=420&c=7", options: ["В красивую бабочку", "В улитку", "В муравья", "В божью коровку"], correctIndex: 0 },
-      { id: "an10", text: "Какое дикое животное с роскошной гривой называют «царём зверей»?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9B%D0%B5%D0%B2%20%D1%81%20%D0%B3%D1%80%D0%B8%D0%B2%D0%BE%D0%B9&w=640&h=420&c=7", options: ["Лев", "Заяц", "Ёжик", "Суслик"], correctIndex: 0 },
-      { id: "an11", text: "У какого лесного зверька вся спинка покрыта острыми колючими иголками для защиты?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%95%D0%B6%D0%B8%D0%BA%20%D0%B2%20%D0%BB%D0%B5%D1%81%D1%83&w=640&h=420&c=7", options: ["У ёжика", "У лисички", "У бобра", "У оленя"], correctIndex: 0 },
-      { id: "an12", text: "Какая удивительная ящерица умеет быстро менять цвет своей кожи, чтобы прятаться на ветках?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%AF%D1%80%D0%BA%D0%B8%D0%B9%20%D1%85%D0%B0%D0%BC%D0%B5%D0%BB%D0%B5%D0%BE%D0%BD%20%D0%BD%D0%B0%20%D0%B2%D0%B5%D1%82%D0%BA%D0%B5&w=640&h=420&c=7", options: ["Хамелеон", "Крокодил", "Черепаха", "Змея"], correctIndex: 0 }
+    memes_trends: [
+      {
+        id: "mt1",
+        text: "Кто является главным антагонистом в вирусном веб-сериале режиссера DaFuq!?Boom! про головы в сантехнике?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Skibidi+Toilet+G-Man+toilet&w=640&h=420&c=7",
+        options: ["Астро-Туалет", "Камерамен-Титан", "G-Man Скибиди-Туалет", "Спикермен"],
+        correctIndex: 2
+      },
+      {
+        id: "mt2",
+        text: "Какой персонаж в шутовском красно-синем костюме попал в ловушку виртуального мира в мультсериале «Удивительный цифровой цирк»?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=The+Amazing+Digital+Circus+Pomni&w=640&h=420&c=7",
+        options: ["Джекс", "Рагата", "Кейн", "Помни"],
+        correctIndex: 3
+      },
+      {
+        id: "mt3",
+        text: "Какое южноамериканское полуводное травоядное животное стало главным символом спокойствия и мемов с треком «Капибара, капибара»?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Capybara+animal+meme+cute&w=640&h=420&c=7",
+        options: ["Капибара", "Выдра", "Вомбат", "Бобер"],
+        correctIndex: 0
+      },
+      {
+        id: "mt4",
+        text: "Какое мемное сленговое выражение используется зумерами для обозначения обаяния и способности легко флиртовать или привлекать людей?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Rizz+meme+slang+internet&w=640&h=420&c=7",
+        options: ["Флекс", "Ризз (Rizz)", "Кринж", "Вайб"],
+        correctIndex: 1
+      },
+      {
+        id: "mt5",
+        text: "Как в мем-культуре называют независимого, уверенного в себе одиночку, который не ищет одобрения толпы (в противовес альфе)?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Sigma+male+Patrick+Bateman+meme&w=640&h=420&c=7",
+        options: ["Бета", "Омега", "Сигма", "Скуф"],
+        correctIndex: 2
+      },
+      {
+        id: "mt6",
+        text: "Какое действие в танцах и мемах заключается в том, чтобы спрятать лицо в сгиб локтя и вытянуть вторую руку по диагонали?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Dab+dance+move+meme&w=640&h=420&c=7",
+        options: ["Флосс", "Дэб (Dab)", "Гридди", "Шаффл"],
+        correctIndex: 1
+      },
+      {
+        id: "mt7",
+        text: "Какой популярный танец с покачиванием руками и переступанием с пяток на носки завирусился в NFL, Fortnite и TikTok благодаря Джастину Джефферсону?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Griddy+dance+celebration+Fortnite&w=640&h=420&c=7",
+        options: ["Орандж Джастис", "Хайп", "Гридди (Griddy)", "Тверк"],
+        correctIndex: 2
+      },
+      {
+        id: "mt8",
+        text: "Какое мемное слово обозначает нелепый, неловкий или вызывающий чувство стыда поступок?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Cringe+meme+face+reaction&w=640&h=420&c=7",
+        options: ["Кринж", "Рофл", "Краш", "База"],
+        correctIndex: 0
+      }
     ],
 
-    fairytales: [
-      { id: "ft1", text: "Кто из сказочных героев ушёл от бабушки и дедушки, но попался на нос хитрой Лисе?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9A%D0%BE%D0%BB%D0%BE%D0%B1%D0%BE%D0%BA%20%D0%B8%20%D0%BB%D0%B8%D1%81%D0%B0%20%D1%81%D0%BA%D0%B0%D0%B7%D0%BA%D0%B0&w=640&h=420&c=7", options: ["Колобок", "Буратино", "Чиполлино", "Мойдодыр"], correctIndex: 0 },
-      { id: "ft2", text: "Что потеряла Золушка на ступеньках дворца, когда часы пробили полночь?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%A5%D1%80%D1%83%D1%81%D1%82%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D1%82%D1%83%D1%84%D0%B5%D0%BB%D1%8C%D0%BA%D0%B0%20%D0%97%D0%BE%D0%BB%D1%83%D1%88%D0%BA%D0%B8&w=640&h=420&c=7", options: ["Хрустальную туфельку", "Золотую корону", "Волшебное кольцо", "Сумочку"], correctIndex: 0 },
-      { id: "ft3", text: "Какой деревянный мальчик с длинным любопытным носом искал Золотой ключик?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%91%D1%83%D1%80%D0%B0%D1%82%D0%B8%D0%BD%D0%BE%20%D1%81%20%D0%B7%D0%BE%D0%BB%D0%BE%D1%82%D1%8B%D0%BC%20%D0%BA%D0%BB%D1%8E%D1%87%D0%B8%D0%BA%D0%BE%D0%BC&w=640&h=420&c=7", options: ["Буратино", "Незнайка", "Мальчик-с-пальчик", "Иванушка"], correctIndex: 0 },
-      { id: "ft4", text: "Сколько весёлых поросят строили себе домики из соломы, веток и камней в известной сказке?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%A2%D1%80%D0%B8%20%D0%BF%D0%BE%D1%80%D0%BE%D1%81%D0%B5%D0%BD%D0%BA%D0%B0%20%D1%81%D0%BA%D0%B0%D0%B7%D0%BA%D0%B0&w=640&h=420&c=7", options: ["Три поросёнка", "Пять поросят", "Семь поросят", "Два поросёнка"], correctIndex: 0 },
-      { id: "ft5", text: "Кто самый последний прибежал тянуть огромную репку, после чего её наконец вытянули?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%A1%D0%BA%D0%B0%D0%B7%D0%BA%D0%B0%20%D0%A0%D0%B5%D0%BF%D0%BA%D0%B0%20%D0%BC%D1%8B%D1%88%D0%BA%D0%B0&w=640&h=420&c=7", options: ["Маленькая мышка", "Медведь", "Корова", "Коза"], correctIndex: 0 },
-      { id: "ft6", text: "В какую девочку превратилась снежная фигурка, которую слепили себе бабушка и дедушка?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%A1%D0%BD%D0%B5%D0%B3%D1%83%D1%80%D0%BE%D1%87%D0%BA%D0%B0%20%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F%20%D1%81%D0%BA%D0%B0%D0%B7%D0%BA%D0%B0&w=640&h=420&c=7", options: ["В Снегурочку", "В Дюймовочку", "В Мальвину", "В Русалочку"], correctIndex: 0 },
-      { id: "ft7", text: "Кто проглотил горящее солнце на небе в сказке Корнея Чуковского «Краденое солнце»?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9A%D1%80%D0%BE%D0%BA%D0%BE%D0%B4%D0%B8%D0%BB%20%D0%9A%D1%80%D0%B0%D0%B4%D0%B5%D0%BD%D0%BE%D0%B5%20%D1%81%D0%BE%D0%BB%D0%BD%D1%86%D0%B5%20%D0%B8%D0%BB%D0%BB%D1%8E%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F&w=640&h=420&c=7", options: ["Зубастый Крокодил", "Воробей", "Медведь", "Слон"], correctIndex: 0 },
-      { id: "ft8", text: "Какой добрый доктор в белом халате лечил зверей и отправился к ним в далёкую Африку?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%94%D0%BE%D0%BA%D1%82%D0%BE%D1%80%20%D0%90%D0%B9%D0%B1%D0%BE%D0%BB%D0%B8%D1%82%20%D0%B8%20%D0%B7%D0%B2%D0%B5%D1%80%D0%B8&w=640&h=420&c=7", options: ["Доктор Айболит", "Бармалей", "Карабас-Барабас", "Кощей"], correctIndex: 0 },
-      { id: "ft9", text: "Как звали крошечную девочку ростом с пальчик, которая родилась внутри красивого цветка?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%94%D1%8E%D0%B9%D0%BC%D0%BE%D0%B2%D0%BE%D1%87%D0%BA%D0%B0%20%D0%B2%20%D1%86%D0%B2%D0%B5%D1%82%D0%BA%D0%B5&w=640&h=420&c=7", options: ["Дюймовочка", "Красная Шапочка", "Золушка", "Эльза"], correctIndex: 0 },
-      { id: "ft10", text: "На чём летал по небу старик Хоттабыч и герои восточных сказок?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9A%D0%BE%D0%B2%D0%B5%D1%80%20%D1%81%D0%B0%D0%BC%D0%BE%D0%BB%D0%B5%D1%82%20%D0%B2%20%D0%BD%D0%B5%D0%B1%D0%B5%20%D1%81%D0%BA%D0%B0%D0%B7%D0%BA%D0%B0&w=640&h=420&c=7", options: ["На ковре-самолёте", "На метле", "На воздушном шарике", "На зонтике"], correctIndex: 0 },
-      { id: "ft11", text: "Какую волшебную рыбу поймал в проруби Емеля, после чего все его желания исполнялись?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%95%D0%BC%D0%B5%D0%BB%D1%8F%20%D0%B8%20%D1%89%D1%83%D0%BA%D0%B0%20%D0%B2%20%D0%BF%D1%80%D0%BE%D1%80%D1%83%D0%B1%D0%B8&w=640&h=420&c=7", options: ["Говорящую Щуку", "Акулу", "Карася", "Дельфина"], correctIndex: 0 },
-      { id: "ft12", text: "Что несла бабушке через лес Красная Шапочка в своей корзинке?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%B0%D1%8F%20%D1%88%D0%B0%D0%BF%D0%BE%D1%87%D0%BA%D0%B0%20%D1%81%20%D0%BA%D0%BE%D1%80%D0%B7%D0%B8%D0%BD%D0%BA%D0%BE%D0%B9&w=640&h=420&c=7", options: ["Пирожки и горшочек масла", "Чипсы и колу", "Игрушки", "Книжки"], correctIndex: 0 }
+    music_idols: [
+      {
+        id: "mi1",
+        text: "Какой российский хип-хоп исполнитель записал совместный альбом «Bandana I» с Kizaru?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Big+Baby+Tape+Kizaru+Bandana&w=640&h=420&c=7",
+        options: ["OG Buda", "Scally Milano", "Big Baby Tape", "Markul"],
+        correctIndex: 2
+      },
+      {
+        id: "mi2",
+        text: "Какой южнокорейский бой-бэнд под лейблом JYP Entertainment известен треками «God's Menu», «Maniac» и «LALALALA»?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Stray+Kids+kpop+group+members&w=640&h=420&c=7",
+        options: ["BTS", "Stray Kids", "TXT", "ENHYPEN"],
+        correctIndex: 1
+      },
+      {
+        id: "mi3",
+        text: "Какой знаменитый футболист за свою карьеру забил свыше 900 голов, выиграл 5 Лиг чемпионов и прославился празднованием «Siuuu!»?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Cristiano+Ronaldo+Siuuu+celebration&w=640&h=420&c=7",
+        options: ["Лионель Месси", "Криштиану Роналду", "Килиан Мбаппе", "Неймар"],
+        correctIndex: 1
+      },
+      {
+        id: "mi4",
+        text: "Какой аргентинский футболист в 2022 году привел свою сборную к золоту чемпионата мира в Катаре и получил 8 «Золотых мячей»?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Lionel+Messi+World+Cup+trophy+Qatar&w=640&h=420&c=7",
+        options: ["Эрлинг Холанд", "Анхель Ди Мария", "Лионель Месси", "Лука Модрич"],
+        correctIndex: 2
+      },
+      {
+        id: "mi5",
+        text: "Какая американская певица написала саундтреки «Bad Guy» и оскароносную песню «What Was I Made For?» к фильму «Барби»?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Billie+Eilish+singer+Barbie+song&w=640&h=420&c=7",
+        options: ["Оливия Родриго", "Билли Айлиш", "Тейлор Свифт", "Ариана Гранде"],
+        correctIndex: 1
+      },
+      {
+        id: "mi6",
+        text: "Какой трек исполнительницы INSTASAMKA стал суперхитом в социальных сетях со строчками «Эту сумку мне муж купил»?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Instasamka+Za+dengi+da+pop&w=640&h=420&c=7",
+        options: ["За деньги да", "Juicy", "POPSTAR", "Как Mommy"],
+        correctIndex: 0
+      },
+      {
+        id: "mi7",
+        text: "Какой рэпер известен атмосферными треками про автомобили и городские улицы, такими как «Asphalt 8» и «Юг»?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Macan+rapper+hip+hop+concert&w=640&h=420&c=7",
+        options: ["Баста", "Miyagi", "Macan", "Navai"],
+        correctIndex: 2
+      },
+      {
+        id: "mi8",
+        text: "Как официально называется армия преданных фанатов всемирно известной корейской группы BTS?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=BTS+ARMY+lightstick+concert&w=640&h=420&c=7",
+        options: ["Blink", "Stay", "Once", "A.R.M.Y"],
+        correctIndex: 3
+      }
     ],
 
-    superheroes: [
-      { id: "sh1", text: "Какой супергерой в красно-синем костюме умеет ползать по стенам и выпускать паутину из рук?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%A7%D0%B5%D0%BB%D0%BE%D0%B2%D0%B5%D0%BA-%D0%BF%D0%B0%D1%83%D0%BA%20%D0%BF%D1%83%D1%81%D0%BA%D0%B0%D0%B5%D1%82%20%D0%BF%D0%B0%D1%83%D1%82%D0%B8%D0%BD%D1%83&w=640&h=420&c=7", options: ["Человек-паук", "Супермен", "Бэтмен", "Флэш"], correctIndex: 0 },
-      { id: "sh2", text: "Какой герой защищает ночной город Готэм в плаще и маске летучей мыши?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%91%D1%8D%D1%82%D0%BC%D0%B5%D0%BD%20%D1%81%D1%83%D0%BF%D0%B5%D1%80%D0%B3%D0%B5%D1%80%D0%BE%D0%B9&w=640&h=420&c=7", options: ["Бэтмен", "Железный человек", "Халк", "Аквамен"], correctIndex: 0 },
-      { id: "sh3", text: "В какого огромного и невероятно сильного зелёного гиганта превращается учёный Брюс Бэннер, когда сердится?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%A5%D0%B0%D0%BB%D0%BA%20%D0%B7%D0%B5%D0%BB%D0%B5%D0%BD%D1%8B%D0%B9%20%D1%81%D1%83%D0%BF%D0%B5%D1%80%D0%B3%D0%B5%D1%80%D0%BE%D0%B9&w=640&h=420&c=7", options: ["В Халка", "В Шрека", "В Таноса", "В Венома"], correctIndex: 0 },
-      { id: "sh4", text: "Кто из супергероев летает с помощью высокотехнологичного красно-золотого металлического костюма?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%96%D0%B5%D0%BB%D0%B5%D0%B7%D0%BD%D1%8B%D0%B9%20%D1%87%D0%B5%D0%BB%D0%BE%D0%B2%D0%B5%D0%BA%20%D0%A2%D0%BE%D0%BD%D0%B8%20%D0%A1%D1%82%D0%B0%D1%80%D0%BA%20%D0%B1%D1%80%D0%BE%D0%BD%D1%8F&w=640&h=420&c=7", options: ["Железный человек (Тони Старк)", "Капитан Америка", "Росомаха", "Тор"], correctIndex: 0 },
-      { id: "sh5", text: "Какое круглое оружие со звездой в центре носит с собой Капитан Америка?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%A9%D0%B8%D1%82%20%D0%9A%D0%B0%D0%BF%D0%B8%D1%82%D0%B0%D0%BD%D0%B0%20%D0%90%D0%BC%D0%B5%D1%80%D0%B8%D0%BA%D0%B0&w=640&h=420&c=7", options: ["Неразрушимый щит", "Волшебный меч", "Лук и стрелы", "Трезубец"], correctIndex: 0 },
-      { id: "sh6", text: "Какое волшебное оружие призывает гром и молнии в руках могучего героя Тора?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%A2%D0%BE%D1%80%20%D1%81%20%D0%BC%D0%BE%D0%BB%D0%BE%D1%82%D0%BE%D0%BC%20%D0%9C%D1%8C%D0%B5%D0%BB%D1%8C%D0%BD%D0%B8%D1%80&w=640&h=420&c=7", options: ["Волшебный молот Мьёльнир", "Лазерный бластер", "Волшебная палочка", "Бумеранг"], correctIndex: 0 },
-      { id: "sh7", text: "Кто является главным пушистым напарником маленького говорящего енота Ракеты — живым деревом?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9C%D0%B0%D0%BB%D1%8B%D1%88%20%D0%93%D1%80%D1%83%D1%82%20%D0%A1%D1%82%D1%80%D0%B0%D0%B6%D0%B8%20%D0%93%D0%B0%D0%BB%D0%B0%D0%BA%D1%82%D0%B8%D0%BA%D0%B8&w=640&h=420&c=7", options: ["Грут («Я есть Грут»)", "Дракс", "Старлорд", "Локи"], correctIndex: 0 },
-      { id: "sh8", text: "Какой супергерой в красном костюме с молнией на груди бегает быстрее всех на свете?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%A4%D0%BB%D1%8D%D1%88%20%D1%81%D1%83%D0%BF%D0%B5%D1%80%D0%B3%D0%B5%D1%80%D0%BE%D0%B9%20%D0%B1%D0%B5%D0%B6%D0%B8%D1%82%20%D0%BC%D0%BE%D0%BB%D0%BD%D0%B8%D0%B8&w=640&h=420&c=7", options: ["Флэш", "Бэтмен", "Аквамен", "Стрела"], correctIndex: 0 },
-      { id: "sh9", text: "Какой герой является королём подводного мира Атлантиды и умеет разговаривать с рыбами?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%90%D0%BA%D0%B2%D0%B0%D0%BC%D0%B5%D0%BD%20%D1%81%20%D1%82%D1%80%D0%B5%D0%B7%D1%83%D0%B1%D1%86%D0%B5%D0%BC%20%D0%BF%D0%BE%D0%B4%20%D0%B2%D0%BE%D0%B4%D0%BE%D0%B9&w=640&h=420&c=7", options: ["Аквамен", "Человек-муравей", "Соколиный глаз", "Доктор Стрэндж"], correctIndex: 0 },
-      { id: "sh10", text: "Как называются четыре брата-мутанта с панцирями, которые живут в канализации, знают ниндзюцу и обожают пиццу?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%A7%D0%B5%D1%80%D0%B5%D0%BF%D0%B0%D1%88%D0%BA%D0%B8%20%D0%BD%D0%B8%D0%BD%D0%B4%D0%B7%D1%8F%20%D1%81%20%D0%BF%D0%B8%D1%86%D1%86%D0%B5%D0%B9&w=640&h=420&c=7", options: ["Черепашки-ниндзя", "Трансформеры", "Могучие рейнджеры", "Фиксики"], correctIndex: 0 },
-      { id: "sh11", text: "В какого жёлтого спортивного автомобиля превращается добрый робот-автобот Бамблби?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%91%D0%B0%D0%BC%D0%B1%D0%BB%D0%B1%D0%B8%20%D1%82%D1%80%D0%B0%D0%BD%D1%81%D1%84%D0%BE%D1%80%D0%BC%D0%B5%D1%80%20%D0%B6%D0%B5%D0%BB%D1%82%D0%B0%D1%8F%20%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D0%B0&w=640&h=420&c=7", options: ["В жёлтую машину Chevrolet Camaro", "В пожарную машину", "В самолёт", "В танк"], correctIndex: 0 },
-      { id: "sh12", text: "Какой супергерой в очках и со шрамом в виде молнии на лбу учился магии в школе Хогвартс?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%93%D0%B0%D1%80%D1%80%D0%B8%20%D0%9F%D0%BE%D1%82%D1%82%D0%B5%D1%80%20%D1%81%20%D0%B2%D0%BE%D0%BB%D1%88%D0%B5%D0%B1%D0%BD%D0%BE%D0%B9%20%D0%BF%D0%B0%D0%BB%D0%BE%D1%87%D0%BA%D0%BE%D0%B9&w=640&h=420&c=7", options: ["Гарри Поттер", "Питер Паркер", "Кларк Кент", "Робин"], correctIndex: 0 }
+    cinema_series: [
+      {
+        id: "cs1",
+        text: "Под какую песню героиня Дженны Ортеги в сериале «Уэнсдэй» исполнила свой культовый танец на Вороньем балу?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Wednesday+Addams+dance+Rave'N&w=640&h=420&c=7",
+        options: ["Bloody Mary (Lady Gaga)", "Goo Goo Muck (The Cramps)", "Chamber of Reflection", "Enemy (Imagine Dragons)"],
+        correctIndex: 1
+      },
+      {
+        id: "cs2",
+        text: "Как зовут девочку со сверхспособностями телекинеза, сбежавшую из лаборатории в сериале «Очень странные дела»?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Stranger+Things+Eleven+Millie+Bobby+Brown&w=640&h=420&c=7",
+        options: ["Макс", "Одиннадцать (Эл)", "Нэнси", "Робин"],
+        correctIndex: 1
+      },
+      {
+        id: "cs3",
+        text: "Как зовут подростка из Бруклина, который стал новым Человеком-пауком в оскароносном анимационном фильме «Через вселенные»?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Miles+Morales+Spider+Man+Into+the+Spider+Verse&w=640&h=420&c=7",
+        options: ["Питер Паркер", "Мигель О’Хара", "Майлз Моралес", "Гвен Стейси"],
+        correctIndex: 2
+      },
+      {
+        id: "cs4",
+        text: "В какой экранизации культовой хоррор-игры охранник Майк Шмидт устраивается на ночную смену в заброшенную пиццерию с аниматрониками?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Five+Nights+at+Freddy's+movie+poster&w=640&h=420&c=7",
+        options: ["Поппи Плейтайм", "Пять ночей с Фредди (FNAF)", "Бенди и темное возрождение", "Слендермен"],
+        correctIndex: 1
+      },
+      {
+        id: "cs5",
+        text: "Какой суперзлодей в киновселенной Marvel собрал шесть Камней Бесконечности в свою золотую перчатку, чтобы стереть половину Вселенной?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Thanos+Infinity+Gauntlet+Marvel&w=640&h=420&c=7",
+        options: ["Локи", "Альтрон", "Танос", "Канг Завоеватель"],
+        correctIndex: 2
+      },
+      {
+        id: "cs6",
+        text: "Какое имя носит живая правая рука без тела, которая служит верным помощником семьи Аддамс и Уэнсдэй?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Thing+hand+Wednesday+Addams&w=640&h=420&c=7",
+        options: ["Вещь (Thing)", "Палец", "Хэнд", "Коготь"],
+        correctIndex: 0
+      },
+      {
+        id: "cs7",
+        text: "Как звали злобного волшебника в мире Гарри Поттера, чье имя боялись произносить вслух, называя его «Тот-Кого-Нельзя-Называть»?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Lord+Voldemort+Harry+Potter&w=640&h=420&c=7",
+        options: ["Геллерт Грин-де-Вальд", "Северус Снегг", "Люциус Малфой", "Лорд Волан-де-Морт"],
+        correctIndex: 3
+      },
+      {
+        id: "cs8",
+        text: "Какое измерение тьмы и ужаса угрожает городу Хоукинс в сериале «Очень странные дела»?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=The+Upside+Down+Stranger+Things&w=640&h=420&c=7",
+        options: ["Изнанка (The Upside Down)", "Пустота", "Закулисье", "Нижний мир"],
+        correctIndex: 0
+      }
     ],
 
-    sweets: [
-      { id: "sw1", text: "Какое холодное сладкое лакомство в вафельном стаканчике быстрее всего тает на жарком солнышке?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9C%D0%BE%D1%80%D0%BE%D0%B6%D0%B5%D0%BD%D0%BE%D0%B5%20%D0%B2%20%D0%B2%D0%B0%D1%84%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%BC%20%D1%80%D0%BE%D0%B6%D0%BA%D0%B5&w=640&h=420&c=7", options: ["Мороженое", "Печенье", "Пряник", "Сухарик"], correctIndex: 0 },
-      { id: "sw2", text: "Какую круглую конфету на палочке придумали специально, чтобы у детей не пачкались руки?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%A7%D1%83%D0%BF%D0%B0%20%D1%87%D1%83%D0%BF%D1%81%20%D0%BB%D0%B5%D0%B4%D0%B5%D0%BD%D0%B5%D1%86%20%D0%BD%D0%B0%20%D0%BF%D0%B0%D0%BB%D0%BE%D1%87%D0%BA%D0%B5&w=640&h=420&c=7", options: ["Чупа-Чупс", "Шоколадку", "Зефир", "Халву"], correctIndex: 0 },
-      { id: "sw3", text: "В каком шоколадном лакомстве в форме яйца внутри всегда спрятана капсула с маленькой игрушкой?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9A%D0%B8%D0%BD%D0%B4%D0%B5%D1%80%20%D0%A1%D1%8E%D1%80%D0%BF%D1%80%D0%B8%D0%B7%20%D1%88%D0%BE%D0%BA%D0%BE%D0%BB%D0%B0%D0%B4%D0%BD%D0%BE%D0%B5%20%D1%8F%D0%B9%D1%86%D0%BE&w=640&h=420&c=7", options: ["В Киндер Сюрпризе", "В батончике Сникерс", "В пачке печенья", "В мороженом"], correctIndex: 0 },
-      { id: "sw4", text: "Из каких плодов шоколадного дерева делают настоящий вкусный шоколад?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9A%D0%B0%D0%BA%D0%B0%D0%BE%20%D0%B1%D0%BE%D0%B1%D1%8B%20%D0%B8%20%D1%88%D0%BE%D0%BA%D0%BE%D0%BB%D0%B0%D0%B4&w=640&h=420&c=7", options: ["Из какао-бобов", "Из картошки", "Из капусты", "Из огурцов"], correctIndex: 0 },
-      { id: "sw5", text: "Какое пушистое облачко на палочке делают из растопленного сахара в парках аттракционов?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%A1%D0%BB%D0%B0%D0%B4%D0%BA%D0%B0%D1%8F%20%D1%81%D0%B0%D1%85%D0%B0%D1%80%D0%BD%D0%B0%D1%8F%20%D0%B2%D0%B0%D1%82%D0%B0%20%D1%80%D0%BE%D0%B7%D0%BE%D0%B2%D0%B0%D1%8F&w=640&h=420&c=7", options: ["Сахарную вату", "Мармелад", "Карамель", "Вафли"], correctIndex: 0 },
-      { id: "sw6", text: "В форме каких милых животных чаще всего делают маленькие разноцветные жевательные мармеладки?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9C%D0%B0%D1%80%D0%BC%D0%B5%D0%BB%D0%B0%D0%B4%D0%BD%D1%8B%D0%B5%20%D0%BC%D0%B8%D1%88%D0%BA%D0%B8%20Haribo&w=640&h=420&c=7", options: ["В форме мишек (или червячков)", "В форме стульев", "В форме кастрюль", "В форме ботинок"], correctIndex: 0 },
-      { id: "sw7", text: "Что обязательно задувают именинники на праздничном сладком торте в День рождения?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9F%D1%80%D0%B0%D0%B7%D0%B4%D0%BD%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D1%82%D0%BE%D1%80%D1%82%20%D1%81%D0%BE%20%D1%81%D0%B2%D0%B5%D1%87%D0%B0%D0%BC%D0%B8&w=640&h=420&c=7", options: ["Горящие свечки", "Воздушные шарики", "Хлопушки", "Фонарики"], correctIndex: 0 },
-      { id: "sw8", text: "Как называется круглая выпечка с дырочкой посередине, политая розовой или шоколадной глазурью с посыпкой?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9F%D0%BE%D0%BD%D1%87%D0%B8%D0%BA%D0%B8%20%D0%B2%20%D1%80%D0%BE%D0%B7%D0%BE%D0%B2%D0%BE%D0%B9%20%D0%B3%D0%BB%D0%B0%D0%B7%D1%83%D1%80%D0%B8%20%D0%B4%D0%BE%D0%BD%D0%B0%D1%82%D1%81&w=640&h=420&c=7", options: ["Пончик (Донат)", "Блинчик", "Пирожок", "Круассан"], correctIndex: 0 },
-      { id: "sw9", text: "Какое печенье состоит из двух чёрных шоколадных кружочков и белой сливочной начинки между ними?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9F%D0%B5%D1%87%D0%B5%D0%BD%D1%8C%D0%B5%20%D0%9E%D1%80%D0%B5%D0%BE%20%D1%81%20%D0%BC%D0%BE%D0%BB%D0%BE%D0%BA%D0%BE%D0%BC&w=640&h=420&c=7", options: ["Орео (Oreo)", "Крекер", "Сушка", "Галета"], correctIndex: 0 },
-      { id: "sw10", text: "Какая красная летняя ягода с мелкими семечками снаружи чаще всего идёт в сладкое варенье и коктейли?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%A1%D0%BF%D0%B5%D0%BB%D0%B0%D1%8F%20%D0%BA%D0%BB%D1%83%D0%B1%D0%BD%D0%B8%D0%BA%D0%B0%20%D1%8F%D0%B3%D0%BE%D0%B4%D0%B0&w=640&h=420&c=7", options: ["Клубника", "Арбуз", "Лимон", "Киви"], correctIndex: 0 },
-      { id: "sw11", text: "Какой жёлтый длинный тропический фрукт в кожуре обожают и дети, и обезьянки?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%96%D0%B5%D0%BB%D1%82%D1%8B%D0%B5%20%D0%B1%D0%B0%D0%BD%D0%B0%D0%BD%D1%8B%20%D0%B3%D1%80%D0%BE%D0%B7%D0%B4%D1%8C&w=640&h=420&c=7", options: ["Банан", "Яблоко", "Груша", "Апельсин"], correctIndex: 0 },
-      { id: "sw12", text: "Какое воздушное лакомство дети любят поджаривать на палочке над костром в походах?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9C%D0%B0%D1%80%D1%88%D0%BC%D0%B5%D0%BB%D0%BB%D0%BE%D1%83%20%D0%B7%D0%B5%D1%84%D0%B8%D1%80%20%D0%BD%D0%B0%20%D0%BA%D0%BE%D1%81%D1%82%D1%80%D0%B5&w=640&h=420&c=7", options: ["Маршмеллоу (воздушный зефир)", "Леденцы", "Пряники", "Шоколадные конфеты"], correctIndex: 0 }
+    tech_gadgets: [
+      {
+        id: "tg1",
+        text: "Какая компания производит популярную портативную игровую консоль с гибридным режимом (подключение к ТВ и портатив) — модель Switch?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Nintendo+Switch+console+OLED&w=640&h=420&c=7",
+        options: ["Sony", "Nintendo", "Microsoft", "Valve"],
+        correctIndex: 1
+      },
+      {
+        id: "tg2",
+        text: "Какая нейросеть компании OpenAI стала прорывом благодаря способности вести осмысленные диалоги, писать код и сочинять истории?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=ChatGPT+OpenAI+artificial+intelligence&w=640&h=420&c=7",
+        options: ["Midjourney", "DALL-E", "ChatGPT", "Sora"],
+        correctIndex: 2
+      },
+      {
+        id: "tg3",
+        text: "Какое приложение для голосового и текстового общения является главным стандартом среди геймеров для создания серверов и каналов?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Discord+app+logo+gamer&w=640&h=420&c=7",
+        options: ["Telegram", "Discord", "Skype", "TeamSpeak"],
+        correctIndex: 1
+      },
+      {
+        id: "tg4",
+        text: "Как называется мощный портативный игровой ПК от компании Valve, позволяющий запускать игры из библиотеки Steam?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Steam+Deck+OLED+Valve+portable&w=640&h=420&c=7",
+        options: ["ASUS ROG Ally", "PS Portal", "Steam Deck", "Lenovo Legion Go"],
+        correctIndex: 2
+      },
+      {
+        id: "tg5",
+        text: "Какой тип разъема стал обязательным стандартом для зарядки современных смартфонов и планшетов в большинстве стран мира?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=USB+Type+C+cable+port&w=640&h=420&c=7",
+        options: ["Micro-USB", "USB Type-C", "Lightning", "Mini-USB"],
+        correctIndex: 1
+      },
+      {
+        id: "tg6",
+        text: "Как называется беспроводной геймпад для игровой консоли PlayStation 5 с адаптивными триггерами и тактильной отдачей?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=DualSense+controller+PS5+white&w=640&h=420&c=7",
+        options: ["DualShock 4", "DualSense", "Xbox Elite", "Joy-Con"],
+        correctIndex: 1
+      },
+      {
+        id: "tg7",
+        text: "Какой популярный формат видеокарты от NVIDIA поколения 40xx часто выбирают геймеры для киберспорта в разрешении Full HD?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=GeForce+RTX+4060+graphics+card&w=640&h=420&c=7",
+        options: ["GeForce RTX 4060", "Radeon RX 580", "GTX 1050 Ti", "Intel Arc A380"],
+        correctIndex: 0
+      },
+      {
+        id: "tg8",
+        text: "Какая технология очков и шлемов погружает пользователя в полностью компьютерный 3D-мир (например, Meta Quest)?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Virtual+Reality+headset+gaming&w=640&h=420&c=7",
+        options: ["VR (Виртуальная реальность)", "AR (Дополненная)", "NFC", "Bluetooth"],
+        correctIndex: 0
+      }
     ],
 
-    toys: [
-      { id: "ty1", text: "Как называется самый известный в мире конструктор из пластиковых кирпичиков с пупырышками?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9A%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D0%BE%D1%80%20%D0%9B%D0%B5%D0%B3%D0%BE%20%D0%B4%D0%B5%D1%82%D0%B0%D0%BB%D0%B8&w=640&h=420&c=7", options: ["LEGO (Лего)", "Пазлы", "Кубики Рубика", "Домино"], correctIndex: 0 },
-      { id: "ty2", text: "Как зовут самую знаменитую белокурую куклу в мире, у которой есть розовый домик и друг Кен?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9A%D1%83%D0%BA%D0%BB%D0%B0%20%D0%91%D0%B0%D1%80%D0%B1%D0%B8%20%D0%B2%20%D1%80%D0%BE%D0%B7%D0%BE%D0%B2%D0%BE%D0%BC&w=640&h=420&c=7", options: ["Барби", "Маша", "Лола", "Беби Бон"], correctIndex: 0 },
-      { id: "ty3", text: "Как называется резиновая антистресс-игрушка с пупырышками, которые можно бесконечно щёлкать пальцами?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9F%D0%BE%D0%BF%20%D0%B8%D1%82%20%D0%B8%D0%B3%D1%80%D1%83%D1%88%D0%BA%D0%B0%20%D1%80%D0%B0%D0%B4%D1%83%D0%B6%D0%BD%D0%B0%D1%8F&w=640&h=420&c=7", options: ["Поп-ит (Pop It)", "Йо-йо", "Юла", "Скакалка"], correctIndex: 0 },
-      { id: "ty4", text: "Какая тягучая, желеобразная игрушка отлично мнётся в руках, растягивается и кликает?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%A1%D0%BB%D0%B0%D0%B9%D0%BC%20%D0%BB%D0%B8%D0%B7%D1%83%D0%BD%20%D1%8F%D1%80%D0%BA%D0%B8%D0%B9&w=640&h=420&c=7", options: ["Слайм (Лизун)", "Пластилин", "Мелок", "Карандаш"], correctIndex: 0 },
-      { id: "ty5", text: "Какая мягкая игрушка в виде плюшевого животного есть почти у каждого ребёнка для сна?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9F%D0%BB%D1%8E%D1%88%D0%B5%D0%B2%D1%8B%D0%B9%20%D0%BC%D0%B8%D1%88%D0%BA%D0%B0%20%D0%B8%D0%B3%D1%80%D1%83%D1%88%D0%BA%D0%B0&w=640&h=420&c=7", options: ["Плюшевый мишка", "Железный робот", "Деревянный солдатик", "Заводной паровозик"], correctIndex: 0 },
-      { id: "ty6", text: "Как называется бренд игрушечного оружия, которое безопасно стреляет мягкими поролоновыми стрелами?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%91%D0%BB%D0%B0%D1%81%D1%82%D0%B5%D1%80%20%D0%9D%D0%B5%D1%80%D1%84%20%D0%B8%D0%B3%D1%80%D1%83%D1%88%D0%BA%D0%B0&w=640&h=420&c=7", options: ["Nerf (Нёрф)", "Hot Wheels", "Lego", "Play-Doh"], correctIndex: 0 },
-      { id: "ty7", text: "Как называется знаменитая серия маленьких коллекционных гоночных машинок и оранжевых треков с мёртвыми петлями?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9C%D0%B0%D1%88%D0%B8%D0%BD%D0%BA%D0%B8%20Hot%20Wheels%20%D0%BD%D0%B0%20%D1%82%D1%80%D0%B5%D0%BA%D0%B5&w=640&h=420&c=7", options: ["Hot Wheels (Хот Вилс)", "Барби", "Трансформеры", "Тамагочи"], correctIndex: 0 },
-      { id: "ty8", text: "Как называются круглые шарики, внутри которых слой за слоем спрятаны куколки и аксессуары?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9A%D1%83%D0%BA%D0%BB%D0%B0%20%D0%9B%D0%9E%D0%9B%20%D1%81%D1%8E%D1%80%D0%BF%D1%80%D0%B8%D0%B7%20%D1%88%D0%B0%D1%80&w=640&h=420&c=7", options: ["Куклы L.O.L. Surprise", "Матрёшки", "Киндер", "Покеболы"], correctIndex: 0 },
-      { id: "ty9", text: "Как называется разноцветная масса для лепки в жёлтых баночках, из которой лепят игрушечную еду и фигурки?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9F%D0%BB%D0%B0%D1%81%D1%82%D0%B8%D0%BB%D0%B8%D0%BD%20Play%20Doh%20%D0%B1%D0%B0%D0%BD%D0%BE%D1%87%D0%BA%D0%B8&w=640&h=420&c=7", options: ["Play-Doh (Плей-До)", "Акварель", "Гуашь", "Песок"], correctIndex: 0 },
-      { id: "ty10", text: "Какая классическая русская деревянная игрушка прячет внутри себя ещё несколько куколок поменьше?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BC%D0%B0%D1%82%D1%80%D0%B5%D1%88%D0%BA%D0%B0%20%D0%B8%D0%B3%D1%80%D1%83%D1%88%D0%BA%D0%B0&w=640&h=420&c=7", options: ["Матрёшка", "Неваляшка", "Щелкунчик", "Петрушка"], correctIndex: 0 },
-      { id: "ty11", text: "На чём нужно крутить педали и держать руль, чтобы быстро кататься летом по дорожкам в парке?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%94%D0%B5%D1%82%D1%81%D0%BA%D0%B8%D0%B9%20%D0%B2%D0%B5%D0%BB%D0%BE%D1%81%D0%B8%D0%BF%D0%B5%D0%B4%20%D0%B2%20%D0%BF%D0%B0%D1%80%D0%BA%D0%B5&w=640&h=420&c=7", options: ["На велосипеде", "На санках", "На лыжах", "На коньках"], correctIndex: 0 },
-      { id: "ty12", text: "Из чего дети выдувают в воздух переливающиеся прозрачные шарики на улице летом?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9C%D1%8B%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%BF%D1%83%D0%B7%D1%8B%D1%80%D0%B8%20%D0%B4%D0%B5%D1%82%D0%B8%20%D0%BD%D0%B0%20%D1%83%D0%BB%D0%B8%D1%86%D0%B5&w=640&h=420&c=7", options: ["Из мыльного раствора (мыльные пузыри)", "Из обычного сока", "Из молока", "Из газировки"], correctIndex: 0 }
+    creepy_horror: [
+      {
+        id: "ch1",
+        text: "Какое имя носит синий длиннорукий зубастый монстр-игрушка с фабрики Playtime Co. из хоррор-игры Poppy Playtime?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Huggy+Wuggy+Poppy+Playtime+blue&w=640&h=420&c=7",
+        options: ["Кисси Мисси", "Бокси Бу", "Хагги Вагги", "КэтНэп"],
+        correctIndex: 2
+      },
+      {
+        id: "ch2",
+        text: "Как называется популярная интернет-вселенная о бесконечном лабиринте пустых желтых комнат со старыми коврами и гудящими лампами?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=The+Backrooms+yellow+liminal+space&w=640&h=420&c=7",
+        options: ["SCP Foundation", "Закулисье (Backrooms)", "Liminal Hotel", "Слендер-Лес"],
+        correctIndex: 1
+      },
+      {
+        id: "ch3",
+        text: "Как зовут главного фиолетового злодея вселенной FNAF (Уильям Афтон), застрявшего внутри кролика Спрингтрапа?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=William+Afton+Springtrap+FNAF&w=640&h=420&c=7",
+        options: ["Генри Эмили", "Уильям Афтон (Purple Guy)", "Майкл Афтон", "Телефонный парень"],
+        correctIndex: 1
+      },
+      {
+        id: "ch4",
+        text: "Какое существо из фонда SCP выглядит как скульптура из бетона, которая сворачивает шею, если моргнуть или отвести от нее взгляд?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=SCP-173+The+Sculpture+concrete&w=640&h=420&c=7",
+        options: ["SCP-096 (Скромник)", "SCP-173 (Скульптура)", "SCP-049 (Чумной Доктор)", "SCP-682"],
+        correctIndex: 1
+      },
+      {
+        id: "ch5",
+        text: "Какой высокий безликий персонаж в черном строгом костюме с щупальцами за спиной бродит по ночным лесам в крипипастах?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Slender+Man+tall+suit+forest&w=640&h=420&c=7",
+        options: ["Слендермен", "Рейк", "Джефф Убийца", "Сейренхэд"],
+        correctIndex: 0
+      },
+      {
+        id: "ch6",
+        text: "Какой монстр, придуманный художником Тревором Хендерсоном, имеет вместо головы ржавый столб с двумя громкоговорителями?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Siren+Head+Trevor+Henderson+monster&w=640&h=420&c=7",
+        options: ["Мультяшный Кот", "Мостовой Червь", "Сиреноголовый (Siren Head)", "Длинноногий"],
+        correctIndex: 2
+      },
+      {
+        id: "ch7",
+        text: "В какой популярной игре в Roblox нужно открывать 100 дверей отеля, прячась в шкафах от сущностей Раш, Амбуш и Фигура?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Roblox+Doors+hotel+horror+game&w=640&h=420&c=7",
+        options: ["Rainbow Friends", "Piggy", "DOORS", "Evade"],
+        correctIndex: 2
+      },
+      {
+        id: "ch8",
+        text: "Какой аниматроник-медведь в шляпе-цилиндре с микрофоном в лапе является лицом франшизы Скотта Коутона?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Freddy+Fazbear+FNAF+microphone&w=640&h=420&c=7",
+        options: ["Бонни", "Фокси", "Фредди Фазбер", "Голден Фредди"],
+        correctIndex: 2
+      }
     ],
 
-    nature: [
-      { id: "nt1", text: "Какое красивое разноцветное чудо появляется на небе, когда светит солнце и идёт дождь?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%AF%D1%80%D0%BA%D0%B0%D1%8F%20%D1%80%D0%B0%D0%B4%D1%83%D0%B3%D0%B0%20%D0%BD%D0%B0%20%D0%BD%D0%B5%D0%B1%D0%B5&w=640&h=420&c=7", options: ["Радуга", "Северное сияние", "Туман", "Метель"], correctIndex: 0 },
-      { id: "nt2", text: "Сколько всего цветов в настоящей радуге?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%A1%D0%B5%D0%BC%D1%8C%20%D1%86%D0%B2%D0%B5%D1%82%D0%BE%D0%B2%20%D1%80%D0%B0%D0%B4%D1%83%D0%B3%D0%B8&w=640&h=420&c=7", options: ["Семь цветов", "Три цвета", "Десять цветов", "Два цвета"], correctIndex: 0 },
-      { id: "nt3", text: "В какое время года с деревьев опадают жёлтые и красные листья, а птицы улетают на юг?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%97%D0%BE%D0%BB%D0%BE%D1%82%D0%B0%D1%8F%20%D0%BE%D1%81%D0%B5%D0%BD%D1%8C%20%D0%B6%D0%B5%D0%BB%D1%82%D1%8B%D0%B5%20%D0%BB%D0%B8%D1%81%D1%82%D1%8C%D1%8F&w=640&h=420&c=7", options: ["Осенью", "Весной", "Летом", "Зимой"], correctIndex: 0 },
-      { id: "nt4", text: "Что падает с неба зимой и укрывает землю пушистым белым одеялом?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%91%D0%B5%D0%BB%D1%8B%D0%B5%20%D1%81%D0%BD%D0%B5%D0%B6%D0%B8%D0%BD%D0%BA%D0%B8%20%D1%81%D0%BD%D0%B5%D0%B3%D0%BE%D0%BF%D0%B0%D0%B4&w=640&h=420&c=7", options: ["Снежинки (снег)", "Зелёные листья", "Ромашки", "Бабочки"], correctIndex: 0 },
-      { id: "nt5", text: "Кого дети лепят зимой из трёх снежных комов и вставляют ему морковку вместо носа?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%A1%D0%BD%D0%B5%D0%B3%D0%BE%D0%B2%D0%B8%D0%BA%20%D1%81%20%D0%BC%D0%BE%D1%80%D0%BA%D0%BE%D0%B2%D0%BA%D0%BE%D0%B9%20%D0%B8%20%D0%B2%D0%B5%D0%B4%D1%80%D0%BE%D0%BC&w=640&h=420&c=7", options: ["Снеговика", "Песочный замок", "Чучело", "Колобка"], correctIndex: 0 },
-      { id: "nt6", text: "Какое дерево остаётся зелёным даже зимой и приходит к нам в гости на Новый год с гирляндами?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%97%D0%B5%D0%BB%D0%B5%D0%BD%D0%B0%D1%8F%20%D0%B5%D0%BB%D0%BA%D0%B0%20%D0%B2%20%D1%81%D0%BD%D0%B5%D0%B3%D1%83&w=640&h=420&c=7", options: ["Ель (ёлочка)", "Берёза", "Клён", "Яблоня"], correctIndex: 0 },
-      { id: "nt7", text: "Какой высокий жёлтый цветок похож на маленькое солнышко и даёт нам вкусные семечки?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9F%D0%BE%D0%B4%D1%81%D0%BE%D0%BB%D0%BD%D1%83%D1%85%20%D1%86%D0%B2%D0%B5%D1%82%D0%BE%D0%BA%20%D0%B2%20%D0%BF%D0%BE%D0%BB%D0%B5&w=640&h=420&c=7", options: ["Подсолнух", "Роза", "Тюльпан", "Одуванчик"], correctIndex: 0 },
-      { id: "nt8", text: "Какой цветок сначала жёлтый, а потом превращается в пушистый белый шарик, на который можно дуть?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%91%D0%B5%D0%BB%D1%8B%D0%B9%20%D0%BF%D1%83%D1%88%D0%B8%D1%81%D1%82%D1%8B%D0%B9%20%D0%BE%D0%B4%D1%83%D0%B2%D0%B0%D0%BD%D1%87%D0%B8%D0%BA&w=640&h=420&c=7", options: ["Одуванчик", "Василёк", "Колокольчик", "Фиалка"], correctIndex: 0 },
-      { id: "nt9", text: "Какой красивый, но очень опасный и ядовитый гриб носит ярко-красную шляпку с белыми точками?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%93%D1%80%D0%B8%D0%B1%20%D0%BC%D1%83%D1%85%D0%BE%D0%BC%D0%BE%D1%80%20%D0%B2%20%D0%BB%D0%B5%D1%81%D1%83&w=640&h=420&c=7", options: ["Мухомор", "Белый гриб", "Лисичка", "Шампиньон"], correctIndex: 0 },
-      { id: "nt10", text: "Во что превращается обычная вода на улице, когда наступает сильный зимний мороз?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9F%D1%80%D0%BE%D0%B7%D1%80%D0%B0%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BB%D0%B5%D0%B4%20%D1%81%D0%BE%D1%81%D1%83%D0%BB%D1%8C%D0%BA%D0%B8&w=640&h=420&c=7", options: ["В твёрдый лёд", "В горячий пар", "В сладкий сироп", "В песок"], correctIndex: 0 },
-      { id: "nt11", text: "Какой предмет нужно взять с собой на прогулку и раскрыть над головой, чтобы не промокнуть под дождём?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%AF%D1%80%D0%BA%D0%B8%D0%B9%20%D0%B4%D0%B5%D1%82%D1%81%D0%BA%D0%B8%D0%B9%20%D0%B7%D0%BE%D0%BD%D1%82%D0%B8%D0%BA%20%D0%BF%D0%BE%D0%B4%20%D0%B4%D0%BE%D0%B6%D0%B4%D0%B5%D0%BC&w=640&h=420&c=7", options: ["Зонтик", "Веер", "Полотенце", "Шляпу от солнца"], correctIndex: 0 },
-      { id: "nt12", text: "По каким белым пушистым «подушкам» в небе можно угадывать фигурки зверюшек в солнечный день?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%91%D0%B5%D0%BB%D1%8B%D0%B5%20%D0%BF%D1%83%D1%88%D0%B8%D1%81%D1%82%D1%8B%D0%B5%20%D0%BE%D0%B1%D0%BB%D0%B0%D0%BA%D0%B0%20%D0%B2%20%D0%B3%D0%BE%D0%BB%D1%83%D0%B1%D0%BE%D0%BC%20%D0%BD%D0%B5%D0%B1%D0%B5&w=640&h=420&c=7", options: ["По облакам", "По звёздам", "По кометам", "По лужам"], correctIndex: 0 }
+    school_life: [
+      {
+        id: "sl1",
+        text: "Какой перекус чаще всего покупают школьники в буфете на большой перемене вместе с чаем или соком?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=School+cafeteria+sausage+in+dough&w=640&h=420&c=7",
+        options: ["Пицца-лодочка", "Сосиска в тесте", "Ватрушка", "Круассан с шоколадом"],
+        correctIndex: 1
+      },
+      {
+        id: "sl2",
+        text: "Какой канцелярский предмет выручает, если нужно незаметно исправить ошибку ручкой в классной тетради?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Correction+tape+pen+whiteout&w=640&h=420&c=7",
+        options: ["Штрих-корректор (замазка)", "Ластик для карандаша", "Точилка", "Текстовыделитель"],
+        correctIndex: 0
+      },
+      {
+        id: "sl3",
+        text: "Как на школьном сленге называется человек, который усердно зубрит все уроки и всегда готов к любой контрольной?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Smart+student+books+glasses+nerd&w=640&h=420&c=7",
+        options: ["Душнила", "Краш", "Ботан / Зубрила", "НПС"],
+        correctIndex: 2
+      },
+      {
+        id: "sl4",
+        text: "Что забывают ученики чаще всего, из-за чего дежурные на входе в школу не пускают на первый урок?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=School+second+shoes+bag&w=640&h=420&c=7",
+        options: ["Сменную обувь (сменку)", "Дневник", "Калькулятор", "Пенал"],
+        correctIndex: 0
+      },
+      {
+        id: "sl5",
+        text: "Какой предмет черчения и геометрии с иголочкой на одной ножке и грифелем на другой используют для идеальных окружностей?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Compass+geometry+stationery&w=640&h=420&c=7",
+        options: ["Транспортир", "Линейка", "Циркуль", "Рейсшина"],
+        correctIndex: 2
+      },
+      {
+        id: "sl6",
+        text: "Какой стандартный спортивный норматив на выносливость сдают все школьники на уроках физкультуры в начале осени?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=School+physical+education+running+stadium&w=640&h=420&c=7",
+        options: ["Бег 1000 метров (1 км)", "Прыжки через козла", "Метание гранаты", "Стрельба из лука"],
+        correctIndex: 0
+      },
+      {
+        id: "sl7",
+        text: "Как называется электронная система, в которой родители и ученики проверяют оценки и домашние задания?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Electronic+school+diary+screen&w=640&h=420&c=7",
+        options: ["Электронный дневник (ЭЖД / МЭШ / Сферум)", "Дневник.Ру", "Госуслуги Дети", "Классрум"],
+        correctIndex: 0
+      },
+      {
+        id: "sl8",
+        text: "Какой главный экзамен в 9 классе предстоит сдавать всем выпускникам средней школы в России?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=OGE+exam+papers+students&w=640&h=420&c=7",
+        options: ["ЕГЭ", "ОГЭ", "ВПР", "ГТО"],
+        correctIndex: 1
+      }
     ],
 
-    space: [
-      { id: "sp1", text: "Как называется наша родная голубая планета, на которой мы все живём?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9F%D0%BB%D0%B0%D0%BD%D0%B5%D1%82%D0%B0%20%D0%97%D0%B5%D0%BC%D0%BB%D1%8F%20%D0%B8%D0%B7%20%D0%BA%D0%BE%D1%81%D0%BC%D0%BE%D1%81%D0%B0&w=640&h=420&c=7", options: ["Земля", "Марс", "Юпитер", "Венера"], correctIndex: 0 },
-      { id: "sp2", text: "Как называется огромная раскалённая звезда, которая согревает Землю и светит нам днём?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%AF%D1%80%D0%BA%D0%BE%D0%B5%20%D0%A1%D0%BE%D0%BB%D0%BD%D1%86%D0%B5%20%D0%B7%D0%B2%D0%B5%D0%B7%D0%B4%D0%B0%20%D0%B2%20%D0%BA%D0%BE%D1%81%D0%BC%D0%BE%D1%81%D0%B5&w=640&h=420&c=7", options: ["Солнце", "Луна", "Полярная звезда", "Комета"], correctIndex: 0 },
-      { id: "sp3", text: "Что светит нам на ночном небе и меняет свою форму от тонкого серпика-месяца до полного круга?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9F%D0%BE%D0%BB%D0%BD%D0%B0%D1%8F%20%D0%9B%D1%83%D0%BD%D0%B0%20%D0%BD%D0%B0%20%D0%BD%D0%BE%D1%87%D0%BD%D0%BE%D0%BC%20%D0%BD%D0%B5%D0%B1%D0%B5&w=640&h=420&c=7", options: ["Луна", "Солнце", "Радуга", "Облако"], correctIndex: 0 },
-      { id: "sp4", text: "На каком мощном аппарате космонавты взлетают с Земли в открытый космос?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%A1%D1%82%D0%B0%D1%80%D1%82%20%D0%BA%D0%BE%D1%81%D0%BC%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B9%20%D1%80%D0%B0%D0%BA%D0%B5%D1%82%D1%8B&w=640&h=420&c=7", options: ["На космической ракете", "На воздушном шаре", "На вертолёте", "На подводной лодке"], correctIndex: 0 },
-      { id: "sp5", text: "Как называется специальный защитный костюм со шлемом, который надевают космонавты в космосе?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9A%D0%BE%D1%81%D0%BC%D0%BE%D0%BD%D0%B0%D0%B2%D1%82%20%D0%B2%20%D1%81%D0%BA%D0%B0%D1%84%D0%B0%D0%BD%D0%B4%D1%80%D0%B5%20%D0%B2%20%D0%BA%D0%BE%D1%81%D0%BC%D0%BE%D1%81%D0%B5&w=640&h=420&c=7", options: ["Скафандр", "Водолазный костюм", "Рыцарские доспехи", "Пижама"], correctIndex: 0 },
-      { id: "sp6", text: "У какой красивой планеты Солнечной системы вокруг пояса есть огромные блестящие кольца?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9F%D0%BB%D0%B0%D0%BD%D0%B5%D1%82%D0%B0%20%D0%A1%D0%B0%D1%82%D1%83%D1%80%D0%BD%20%D1%81%20%D0%BA%D0%BE%D0%BB%D1%8C%D1%86%D0%B0%D0%BC%D0%B8&w=640&h=420&c=7", options: ["У Сатурна", "У Земли", "У Меркурия", "У Марса"], correctIndex: 0 },
-      { id: "sp7", text: "Какую планету называют «Красной планетой» из-за цвета её песка и камней?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%B0%D1%8F%20%D0%BF%D0%BB%D0%B0%D0%BD%D0%B5%D1%82%D0%B0%20%D0%9C%D0%B0%D1%80%D1%81&w=640&h=420&c=7", options: ["Марс", "Нептун", "Уран", "Венеру"], correctIndex: 0 },
-      { id: "sp8", text: "Как звали первого в мире человека-космонавта, который полетел в космос и сказал «Поехали!»?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%AE%D1%80%D0%B8%D0%B9%20%D0%93%D0%B0%D0%B3%D0%B0%D1%80%D0%B8%D0%BD%20%D0%BA%D0%BE%D1%81%D0%BC%D0%BE%D0%BD%D0%B0%D0%B2%D1%82%20%D1%83%D0%BB%D1%8B%D0%B1%D0%BA%D0%B0&w=640&h=420&c=7", options: ["Юрий Гагарин", "Нил Армстронг", "Илон Маск", "Дядя Стёпа"], correctIndex: 0 },
-      { id: "sp9", text: "Как звали двух отважных собачек, которые полетели в космос на корабле и благополучно вернулись домой?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%91%D0%B5%D0%BB%D0%BA%D0%B0%20%D0%B8%20%D0%A1%D1%82%D1%80%D0%B5%D0%BB%D0%BA%D0%B0%20%D1%81%D0%BE%D0%B1%D0%B0%D0%BA%D0%B8%20%D0%BA%D0%BE%D1%81%D0%BC%D0%BE%D0%BD%D0%B0%D0%B2%D1%82%D1%8B&w=640&h=420&c=7", options: ["Белка и Стрелка", "Шарик и Тузик", "Рекс и Мухтар", "Бим и Бом"], correctIndex: 0 },
-      { id: "sp10", text: "Каким прибором с линзами пользуются астрономы, чтобы рассматривать далёкие звёзды и планеты?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%A2%D0%B5%D0%BB%D0%B5%D1%81%D0%BA%D0%BE%D0%BF%20%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B8%D1%82%20%D0%BD%D0%B0%20%D0%B7%D0%B2%D0%B5%D0%B7%D0%B4%D1%8B&w=640&h=420&c=7", options: ["Телескопом", "Микроскопом", "Лупой", "Солнцезащитными очками"], correctIndex: 0 },
-      { id: "sp11", text: "Как называется самая большая планета в нашей Солнечной системе с большим красным пятном?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9F%D0%BB%D0%B0%D0%BD%D0%B5%D1%82%D0%B0%20%D0%AE%D0%BF%D0%B8%D1%82%D0%B5%D1%80%20%D0%B3%D0%B8%D0%B3%D0%B0%D0%BD%D1%82&w=640&h=420&c=7", options: ["Юпитер", "Плутон", "Земля", "Марс"], correctIndex: 0 },
-      { id: "sp12", text: "Что происходит с космонавтами и предметами внутри космической станции, из-за чего они плавают по воздуху?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9A%D0%BE%D1%81%D0%BC%D0%BE%D0%BD%D0%B0%D0%B2%D1%82%D1%8B%20%D0%B2%20%D0%BD%D0%B5%D0%B2%D0%B5%D1%81%D0%BE%D0%BC%D0%BE%D1%81%D1%82%D0%B8%20%D0%BB%D0%B5%D1%82%D0%B0%D1%8E%D1%82&w=640&h=420&c=7", options: ["Невесомость", "Сильный ветер", "Наводнение", "Гололёд"], correctIndex: 0 }
+    cybersport: [
+      {
+        id: "cy1",
+        text: "Какая российская киберспортивная организация дважды выигрывала чемпионат мира The International по Dota 2 (в 2021 и 2023 годах)?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Team+Spirit+Dota+2+champions&w=640&h=420&c=7",
+        options: ["Virtus.pro", "Natus Vincere (NaVi)", "Team Spirit", "BetBoom Team"],
+        correctIndex: 2
+      },
+      {
+        id: "cy2",
+        text: "Какой легендарный снайпер по CS:GO / CS2 из Украины носит ник s1mple и признавался лучшим игроком десятилетия?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=S1mple+Aleksandr+Kostyliev+CSGO&w=640&h=420&c=7",
+        options: ["Александр Костылев (s1mple)", "Илья Осипов (m0NESY)", "ZywOo", "shox"],
+        correctIndex: 0
+      },
+      {
+        id: "cy3",
+        text: "Какая платформа является главным мировым сайтом для проведения прямых эфиров киберспортивных турниров и стримов игр?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Twitch+purple+logo+streaming&w=640&h=420&c=7",
+        options: ["Twitch", "Trovo", "Kick", "VK Видео"],
+        correctIndex: 0
+      },
+      {
+        id: "cy4",
+        text: "Какой трофей и предмет вручается победителям главного ежегодного турнира по Dota 2 — The International?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Aegis+of+Champions+Dota+2+trophy&w=640&h=420&c=7",
+        options: ["Золотой кубок", "Эгида Чемпионов (Aegis)", "Кубок Гагарина", "Кольцо победителя"],
+        correctIndex: 1
+      },
+      {
+        id: "cy5",
+        text: "Как в киберспорте и соревновательных шутерах называют меткий выстрел прямо в голову противника?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Headshot+crosshair+fps+game&w=640&h=420&c=7",
+        options: ["Ваншот", "Хедшот (Headshot)", "Флик", "Ноускоп"],
+        correctIndex: 1
+      },
+      {
+        id: "cy6",
+        text: "Какой молодой российский снайпер с никнеймом m0NESY выступает за европейский гранд G2 Esports в Counter-Strike?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=m0NESY+Ilya+Osipov+G2+Esports&w=640&h=420&c=7",
+        options: ["Илья Осипов", "Данил Крышковец", "Кирилл Михайлов", "Денис Костин"],
+        correctIndex: 0
+      },
+      {
+        id: "cy7",
+        text: "Какая тактическая соревновательная игра 5 на 5 со способностями персонажей является главным конкурентом Counter-Strike от Riot Games?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Valorant+Riot+Games+agents&w=640&h=420&c=7",
+        options: ["Overwatch 2", "Valorant", "Rainbow Six Siege", "Paladins"],
+        correctIndex: 1
+      },
+      {
+        id: "cy8",
+        text: "Что в киберспортивном сленге означает аббревиатура «GG WP», которую пишут игроки в чат в конце хорошего матча?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=GG+WP+good+game+well+played&w=640&h=420&c=7",
+        options: ["Good Game, Well Played", "Go Game, Win Please", "Great Goal, Without Penalty", "Get Good, Winner Player"],
+        correctIndex: 0
+      }
     ],
 
-    dinosaurs: [
-      { id: "dn1", text: "Какой знаменитый хищный динозавр с огромной пастью и маленькими передними лапками считается королём динозавров?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%A2%D0%B8%D1%80%D0%B0%D0%BD%D0%BD%D0%BE%D0%B7%D0%B0%D0%B2%D1%80%20%D0%A0%D0%B5%D0%BA%D1%81%20%D0%B4%D0%B8%D0%BD%D0%BE%D0%B7%D0%B0%D0%B2%D1%80&w=640&h=420&c=7", options: ["Тираннозавр Рекс (Ти-Рекс)", "Стегозавр", "Диплодок", "Птеранодон"], correctIndex: 0 },
-      { id: "dn2", text: "У какого травоядного динозавра на голове было три острых рога и большой костяной воротник?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%A2%D1%80%D0%B8%D1%86%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D0%BF%D1%81%20%D0%B4%D0%B8%D0%BD%D0%BE%D0%B7%D0%B0%D0%B2%D1%80%20%D1%81%20%D1%82%D1%80%D0%B5%D0%BC%D1%8F%20%D1%80%D0%BE%D0%B3%D0%B0%D0%BC%D0%B8&w=640&h=420&c=7", options: ["У Трицератопса", "У Велоцираптора", "У Спинозавра", "У Ти-Рекса"], correctIndex: 0 },
-      { id: "dn3", text: "Из чего появлялись на свет все маленькие детёныши динозавров миллионы лет назад?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%94%D0%B5%D1%82%D0%B5%D0%BD%D1%8B%D1%88%20%D0%B4%D0%B8%D0%BD%D0%BE%D0%B7%D0%B0%D0%B2%D1%80%D0%B0%20%D0%B2%D1%8B%D0%BB%D1%83%D0%BF%D0%BB%D1%8F%D0%B5%D1%82%D1%81%D1%8F%20%D0%B8%D0%B7%20%D1%8F%D0%B9%D1%86%D0%B0&w=640&h=420&c=7", options: ["Вылуплялись из яиц", "Росли на деревьях", "Падали с облаков", "Появлялись из ракушек"], correctIndex: 0 },
-      { id: "dn4", text: "Какой гигантский добрый динозавр имел невероятно длинную шею и длинный хвост, как у жирафа?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%94%D0%B8%D0%BF%D0%BB%D0%BE%D0%B4%D0%BE%D0%BA%20%D0%B1%D1%80%D0%B0%D1%85%D0%B8%D0%BE%D0%B7%D0%B0%D0%B2%D1%80%20%D0%B4%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F%20%D1%88%D0%B5%D1%8F&w=640&h=420&c=7", options: ["Диплодок (или Брахиозавр)", "Трицератопс", "Анкилозавр", "Тираннозавр"], correctIndex: 0 },
-      { id: "dn5", text: "У какого динозавра вдоль всей спины росли большие плоские пластины, а на хвосте были шипы?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%A1%D1%82%D0%B5%D0%B3%D0%BE%D0%B7%D0%B0%D0%B2%D1%80%20%D0%BF%D0%BB%D0%B0%D1%81%D1%82%D0%B8%D0%BD%D1%8B%20%D0%BD%D0%B0%20%D1%81%D0%BF%D0%B8%D0%BD%D0%B5&w=640&h=420&c=7", options: ["У Стегозавра", "У Птеродактиля", "У Игуанодона", "У Раптора"], correctIndex: 0 },
-      { id: "dn6", text: "Какой древний ящер эпохи динозавров умел летать по небу на больших кожистых крыльях?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9F%D1%82%D0%B5%D1%80%D0%BE%D0%B4%D0%B0%D0%BA%D1%82%D0%B8%D0%BB%D1%8C%20%D0%BB%D0%B5%D1%82%D0%B8%D1%82%20%D0%B2%20%D0%BD%D0%B5%D0%B1%D0%B5&w=640&h=420&c=7", options: ["Птеродактиль", "Тираннозавр", "Трицератопс", "Стегозавр"], correctIndex: 0 },
-      { id: "dn7", text: "Какой динозавр был покрыт крепкой бронёй, как танк, а на конце хвоста имел тяжёлую булаву?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%90%D0%BD%D0%BA%D0%B8%D0%BB%D0%BE%D0%B7%D0%B0%D0%B2%D1%80%20%D0%B4%D0%B8%D0%BD%D0%BE%D0%B7%D0%B0%D0%B2%D1%80%20%D1%81%20%D0%B1%D1%83%D0%BB%D0%B0%D0%B2%D0%BE%D0%B9%20%D0%BD%D0%B0%20%D1%85%D0%B2%D0%BE%D1%81%D1%82%D0%B5&w=640&h=420&c=7", options: ["Анкилозавр", "Диплодок", "Компсогнат", "Велоцираптор"], correctIndex: 0 },
-      { id: "dn8", text: "Чем питалось большинство самых огромных длинношеих динозавров?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%A2%D1%80%D0%B0%D0%B2%D0%BE%D1%8F%D0%B4%D0%BD%D1%8B%D0%B9%20%D0%B4%D0%B8%D0%BD%D0%BE%D0%B7%D0%B0%D0%B2%D1%80%20%D0%B5%D1%81%D1%82%20%D0%BB%D0%B8%D1%81%D1%82%D1%8C%D1%8F%20%D1%81%20%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%B0&w=640&h=420&c=7", options: ["Листьями, ветками и растениями", "Мороженым", "Конфетами", "Рыбой"], correctIndex: 0 },
-      { id: "dn9", text: "Что находят в земле учёные-палеонтологи с кисточками и лопатками, чтобы узнать о динозаврах?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%A1%D0%BA%D0%B5%D0%BB%D0%B5%D1%82%20%D0%BA%D0%BE%D1%81%D1%82%D0%B8%20%D0%B4%D0%B8%D0%BD%D0%BE%D0%B7%D0%B0%D0%B2%D1%80%D0%B0%20%D0%B2%20%D0%BC%D1%83%D0%B7%D0%B5%D0%B5&w=640&h=420&c=7", options: ["Окаменелые кости и следы динозавров", "Живых динозавров", "Фотографии динозавров", "Игрушки динозавров"], correctIndex: 0 },
-      { id: "dn10", text: "Какой хищный динозавр умел отлично плавать и имел на спине огромный высокий «парус»?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%A1%D0%BF%D0%B8%D0%BD%D0%BE%D0%B7%D0%B0%D0%B2%D1%80%20%D0%B4%D0%B8%D0%BD%D0%BE%D0%B7%D0%B0%D0%B2%D1%80%20%D1%81%20%D0%BF%D0%B0%D1%80%D1%83%D1%81%D0%BE%D0%BC&w=640&h=420&c=7", options: ["Спинозавр", "Трицератопс", "Стегозавр", "Бронтозавр"], correctIndex: 0 },
-      { id: "dn11", text: "Живут ли настоящие динозавры на нашей планете сегодня в лесах и парках?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%94%D0%B8%D0%BD%D0%BE%D0%B7%D0%B0%D0%B2%D1%80%D1%8B%20%D0%B2%20%D0%B4%D1%80%D0%B5%D0%B2%D0%BD%D0%B5%D0%BC%20%D0%BB%D0%B5%D1%81%D1%83%20%D0%B0%D1%80%D1%82&w=640&h=420&c=7", options: ["Нет, они вымерли много миллионов лет назад", "Да, гуляют в каждом зоопарке", "Да, живут на Северном полюсе", "Да, плавают в речках"], correctIndex: 0 },
-      { id: "dn12", text: "Какие современные животные с перьями и крыльями считаются ближайшими родственниками и потомками динозавров?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9F%D1%82%D0%B8%D1%86%D1%8B%20%D0%B8%20%D0%B4%D0%B8%D0%BD%D0%BE%D0%B7%D0%B0%D0%B2%D1%80%D1%8B&w=640&h=420&c=7", options: ["Птицы", "Кошки", "Лягушки", "Рыбы"], correctIndex: 0 }
+    space_universe: [
+      {
+        id: "su1",
+        text: "Какая планета Солнечной системы является самой большой по массе и объему, а также имеет Большое Красное Пятно?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Jupiter+planet+Great+Red+Spot&w=640&h=420&c=7",
+        options: ["Сатурн", "Юпитер", "Нептун", "Уран"],
+        correctIndex: 1
+      },
+      {
+        id: "su2",
+        text: "Какая космическая компания Илона Маска разработала гигантскую ракетную систему Starship для полетов на Марс и Луну?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=SpaceX+Starship+launch+rocket&w=640&h=420&c=7",
+        options: ["Blue Origin", "NASA", "SpaceX", "Virgin Galactic"],
+        correctIndex: 2
+      },
+      {
+        id: "su3",
+        text: "Какая планета ближе всего расположена к Солнцу и совершает полный оборот вокруг него всего за 88 земных дней?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Mercury+planet+space+craters&w=640&h=420&c=7",
+        options: ["Меркурий", "Венера", "Марс", "Земля"],
+        correctIndex: 0
+      },
+      {
+        id: "su4",
+        text: "Как называется область космоса с настолько колоссальной гравитацией, что ее не могут покинуть даже кванты света?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Black+hole+event+horizon+space&w=640&h=420&c=7",
+        options: ["Нейтронная звезда", "Белый карлик", "Черная дыра", "Квазар"],
+        correctIndex: 2
+      },
+      {
+        id: "su5",
+        text: "Как называется наша галактика, в которой расположена Солнечная система и миллиарды других звезд?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Milky+Way+galaxy+night+sky&w=640&h=420&c=7",
+        options: ["Туманность Андромеды", "Млечный Путь", "Колесо Телеги", "Галактика Треугольника"],
+        correctIndex: 1
+      },
+      {
+        id: "su6",
+        text: "Какой космический телескоп, запущенный в конце 2021 года, пришел на смену «Хабблу» и передает невероятные инфракрасные снимки далеких галактик?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=James+Webb+Space+Telescope+gold+mirrors&w=640&h=420&c=7",
+        options: ["Джеймс Уэбб (JWST)", "Кеплер", "Спитцер", "Чандра"],
+        correctIndex: 0
+      },
+      {
+        id: "su7",
+        text: "Сколько планет официально насчитывается в Солнечной системе после того, как Плутон перевели в статус карликовых планет?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Solar+system+eight+planets+order&w=640&h=420&c=7",
+        options: ["7", "8", "9", "10"],
+        correctIndex: 1
+      },
+      {
+        id: "su8",
+        text: "Как называется естественный спутник планеты Земля, на поверхности которого человек впервые высадился в 1969 году?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Moon+surface+Apollo+footprint&w=640&h=420&c=7",
+        options: ["Фобос", "Луна", "Европа", "Титан"],
+        correctIndex: 1
+      }
     ],
 
-    transport: [
-      { id: "tr1", text: "Какая большая красная машина с мигалкой, сиреной и длинной лестницей спешит тушить огонь?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9F%D0%BE%D0%B6%D0%B0%D1%80%D0%BD%D0%B0%D1%8F%20%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D0%B0%20%D1%81%20%D0%BB%D0%B5%D1%81%D1%82%D0%BD%D0%B8%D1%86%D0%B5%D0%B9&w=640&h=420&c=7", options: ["Пожарная машина", "Мусоровоз", "Трактор", "Такси"], correctIndex: 0 },
-      { id: "tr2", text: "На какой сигнал светофора пешеходам разрешено переходить дорогу?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%97%D0%B5%D0%BB%D0%B5%D0%BD%D1%8B%D0%B9%20%D1%81%D0%B8%D0%B3%D0%BD%D0%B0%D0%BB%20%D1%81%D0%B2%D0%B5%D1%82%D0%BE%D1%84%D0%BE%D1%80%D0%B0%20%D0%B4%D0%BB%D1%8F%20%D0%BF%D0%B5%D1%88%D0%B5%D1%85%D0%BE%D0%B4%D0%BE%D0%B2&w=640&h=420&c=7", options: ["На зелёный", "На красный", "На жёлтый", "На фиолетовый"], correctIndex: 0 },
-      { id: "tr3", text: "Какая белая машина с красным крестом спешит на помощь к тем, кто заболел?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9C%D0%B0%D1%88%D0%B8%D0%BD%D0%B0%20%D1%81%D0%BA%D0%BE%D1%80%D0%BE%D0%B9%20%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D0%B8&w=640&h=420&c=7", options: ["Скорая помощь", "Бетономешалка", "Экскаватор", "Автобус"], correctIndex: 0 },
-      { id: "tr4", text: "Какой воздушный транспорт летает в небе без крыльев, но с большим вращающимся винтом сверху?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%92%D0%B5%D1%80%D1%82%D0%BE%D0%BB%D0%B5%D1%82%20%D0%BB%D0%B5%D1%82%D0%B8%D1%82%20%D0%B2%20%D0%BD%D0%B5%D0%B1%D0%B5&w=640&h=420&c=7", options: ["Вертолёт", "Самолёт", "Поезд", "Корабль"], correctIndex: 0 },
-      { id: "tr5", text: "Какая строительная машина копает глубокие ямы своим большим железным ковшом?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%96%D0%B5%D0%BB%D1%82%D1%8B%D0%B9%20%D1%8D%D0%BA%D1%81%D0%BA%D0%B0%D0%B2%D0%B0%D1%82%D0%BE%D1%80%20%D1%81%20%D0%BA%D0%BE%D0%B2%D1%88%D0%BE%D0%BC&w=640&h=420&c=7", options: ["Экскаватор", "Подъёмный кран", "Поливальная машина", "Снегоуборщик"], correctIndex: 0 },
-      { id: "tr6", text: "По чему едет длинный поезд с вагонами из одного города в другой?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9F%D0%BE%D0%B5%D0%B7%D0%B4%20%D0%B5%D0%B4%D0%B5%D1%82%20%D0%BF%D0%BE%20%D0%B6%D0%B5%D0%BB%D0%B5%D0%B7%D0%BD%D1%8B%D0%BC%20%D1%80%D0%B5%D0%BB%D1%8C%D1%81%D0%B0%D0%BC&w=640&h=420&c=7", options: ["По железным рельсам", "По воде", "По облакам", "По крышам домов"], correctIndex: 0 },
-      { id: "tr7", text: "Как называется подземный поезд, который быстро возит пассажиров под землёй в больших городах?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9F%D0%BE%D0%B5%D0%B7%D0%B4%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%BD%D0%B0%20%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D0%B8&w=640&h=420&c=7", options: ["Метро", "Трамвай", "Троллейбус", "Пароход"], correctIndex: 0 },
-      { id: "tr8", text: "Какой транспорт с большими задними колёсами помогает фермерам пахать землю в поле?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%A1%D0%B8%D0%BD%D0%B8%D0%B9%20%D1%82%D1%80%D0%B0%D0%BA%D1%82%D0%BE%D1%80%20%D0%B2%20%D0%BF%D0%BE%D0%BB%D0%B5&w=640&h=420&c=7", options: ["Трактор", "Гоночный болид", "Лимузин", "Мотоцикл"], correctIndex: 0 },
-      { id: "tr9", text: "Как называется полосатая чёрно-белая разметка на асфальте, по которой люди переходят улицу?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9F%D0%B5%D1%88%D0%B5%D1%85%D0%BE%D0%B4%D0%BD%D1%8B%D0%B9%20%D0%BF%D0%B5%D1%80%D0%B5%D1%85%D0%BE%D0%B4%20%D0%B7%D0%B5%D0%B1%D1%80%D0%B0&w=640&h=420&c=7", options: ["Зебра (пешеходный переход)", "Жираф", "Тигр", "Радуга"], correctIndex: 0 },
-      { id: "tr10", text: "Какой специальный корабль умеет опускаться глубоко под воду и плавать вместе с рыбами?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%96%D0%B5%D0%BB%D1%82%D0%B0%D1%8F%20%D0%BF%D0%BE%D0%B4%D0%B2%D0%BE%D0%B4%D0%BD%D0%B0%D1%8F%20%D0%BB%D0%BE%D0%B4%D0%BA%D0%B0%20%D0%BF%D0%BE%D0%B4%20%D0%B2%D0%BE%D0%B4%D0%BE%D0%B9&w=640&h=420&c=7", options: ["Подводная лодка (батискаф)", "Парусник", "Плот", "Байдарка"], correctIndex: 0 },
-      { id: "tr11", text: "Сколько колёс у обычного легкового автомобиля (не считая запасного)?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9B%D0%B5%D0%B3%D0%BA%D0%BE%D0%B2%D0%BE%D0%B9%20%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%BE%D0%B1%D0%B8%D0%BB%D1%8C%20%D1%81%D0%B1%D0%BE%D0%BA%D1%83&w=640&h=420&c=7", options: ["Четыре колеса", "Два колеса", "Шесть колёс", "Одно колесо"], correctIndex: 0 },
-      { id: "tr12", text: "Какая высокая строительная машина поднимает тяжёлые плиты и кирпичи на самые верхние этажи стройки?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%92%D1%8B%D1%81%D0%BE%D0%BA%D0%B8%D0%B9%20%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%BF%D0%BE%D0%B4%D1%8A%D0%B5%D0%BC%D0%BD%D1%8B%D0%B9%20%D0%BA%D1%80%D0%B0%D0%BD&w=640&h=420&c=7", options: ["Подъёмный кран", "Каток", "Самосвал", "Бульдозер"], correctIndex: 0 }
-    ],
-
-    riddles: [
-      { id: "rd1", text: "Отгадай загадку: «Сидит девица в темнице, а коса на улице». Что это за вкусный оранжевый овощ?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9C%D0%BE%D1%80%D0%BA%D0%BE%D0%B2%D1%8C%20%D0%BD%D0%B0%20%D0%B3%D1%80%D1%8F%D0%B4%D0%BA%D0%B5%20%D1%81%20%D0%B1%D0%BE%D1%82%D0%B2%D0%BE%D0%B9&w=640&h=420&c=7", options: ["Морковка", "Картошка", "Капуста", "Помидор"], correctIndex: 0 },
-      { id: "rd2", text: "Отгадай загадку: «Зимой и летом одним цветом». Что это?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%97%D0%B5%D0%BB%D0%B5%D0%BD%D0%B0%D1%8F%20%D0%B5%D0%BB%D0%BE%D1%87%D0%BA%D0%B0%20%D0%B2%20%D0%BB%D0%B5%D1%81%D1%83&w=640&h=420&c=7", options: ["Ёлочка (сосна)", "Берёза", "Одуванчик", "Ромашка"], correctIndex: 0 },
-      { id: "rd3", text: "Отгадай загадку: «Сто одёжек и все без застёжек». О каком овоще с кучей листьев идёт речь?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%97%D0%B5%D0%BB%D0%B5%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%BE%D1%87%D0%B0%D0%BD%20%D0%BA%D0%B0%D0%BF%D1%83%D1%81%D1%82%D1%8B&w=640&h=420&c=7", options: ["О капусте", "Об огурце", "О тыкве", "О редиске"], correctIndex: 0 },
-      { id: "rd4", text: "Отгадай загадку: «Сидит дед, во сто шуб одет, кто его раздевает, тот слёзы проливает».", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%A0%D0%B5%D0%BF%D1%87%D0%B0%D1%82%D1%8B%D0%B9%20%D0%BB%D1%83%D0%BA%20%D0%B7%D0%BE%D0%BB%D0%BE%D1%82%D0%B8%D1%81%D1%82%D1%8B%D0%B9&w=640&h=420&c=7", options: ["Лук", "Чеснок", "Яблоко", "Апельсин"], correctIndex: 0 },
-      { id: "rd5", text: "Отгадай загадку: «Без окон, без дверей — полна горница людей». Что это за зелёный овощ с семечками?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%97%D0%B5%D0%BB%D0%B5%D0%BD%D1%8B%D0%B9%20%D0%BE%D0%B3%D1%83%D1%80%D0%B5%D1%86%20%D0%BD%D0%B0%20%D0%B3%D1%80%D1%8F%D0%B4%D0%BA%D0%B5&w=640&h=420&c=7", options: ["Огурец (или арбуз)", "Морковка", "Свёкла", "Картофель"], correctIndex: 0 },
-      { id: "rd6", text: "Отгадай загадку: «Два конца, два кольца, а посередине гвоздик». Чем мы режем бумагу на аппликациях?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%94%D0%B5%D1%82%D1%81%D0%BA%D0%B8%D0%B5%20%D0%BD%D0%BE%D0%B6%D0%BD%D0%B8%D1%86%D1%8B%20%D0%B4%D0%BB%D1%8F%20%D0%B1%D1%83%D0%BC%D0%B0%D0%B3%D0%B8&w=640&h=420&c=7", options: ["Ножницы", "Кисточка", "Линейка", "Ластик"], correctIndex: 0 },
-      { id: "rd7", text: "Отгадай загадку: «Висит груша — нельзя скушать». Что светит у нас под потолком в комнате?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%A1%D0%B2%D0%B5%D1%82%D1%8F%D1%89%D0%B0%D1%8F%D1%81%D1%8F%20%D1%8D%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BB%D0%B0%D0%BC%D0%BF%D0%BE%D1%87%D0%BA%D0%B0&w=640&h=420&c=7", options: ["Электрическая лампочка", "Яблоко", "Сосулька", "Погремушка"], correctIndex: 0 },
-      { id: "rd8", text: "Отгадай загадку: «Не лает, не кусает, а в дом не пускает». Что открывают ключом на двери?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%94%D0%B2%D0%B5%D1%80%D0%BD%D0%BE%D0%B9%20%D0%B7%D0%B0%D0%BC%D0%BE%D0%BA%20%D1%81%20%D0%BA%D0%BB%D1%8E%D1%87%D0%BE%D0%BC&w=640&h=420&c=7", options: ["Замок", "Коврик", "Звонок", "Окно"], correctIndex: 0 },
-      { id: "rd9", text: "Отгадай загадку: «Прыгает ловко, любит морковку, зимой белый, а летом серый».", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%91%D0%B5%D0%BB%D1%8B%D0%B9%20%D0%B7%D0%B0%D0%B9%D1%87%D0%B8%D0%BA%20%D1%81%20%D0%BC%D0%BE%D1%80%D0%BA%D0%BE%D0%B2%D0%BA%D0%BE%D0%B9&w=640&h=420&c=7", options: ["Заяц", "Медведь", "Волк", "Лиса"], correctIndex: 0 },
-      { id: "rd10", text: "Отгадай загадку: «Сам алый, сахарный, кафтан зелёный, бархатный». Какая это огромная полосатая ягода?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%A1%D0%BF%D0%B5%D0%BB%D1%8B%D0%B9%20%D0%B0%D1%80%D0%B1%D1%83%D0%B7%20%D0%B2%20%D1%80%D0%B0%D0%B7%D1%80%D0%B5%D0%B7%D0%B5&w=640&h=420&c=7", options: ["Арбуз", "Банан", "Лимон", "Персик"], correctIndex: 0 },
-      { id: "rd11", text: "Отгадай загадку: «Утром на четыре ноги встаёт, а весь день на одном месте стоит и за него обедать садятся».", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%94%D0%B5%D1%80%D0%B5%D0%B2%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%BE%D0%B1%D0%B5%D0%B4%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D1%81%D1%82%D0%BE%D0%BB&w=640&h=420&c=7", options: ["Стол (или стул)", "Шкаф", "Холодильник", "Телевизор"], correctIndex: 0 },
-      { id: "rd12", text: "Отгадай загадку: «Ночью не спит, мышек сторожит, молочко лакает и тихонько мурлыкает».", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9C%D0%B8%D0%BB%D1%8B%D0%B9%20%D0%BA%D0%BE%D1%82%D0%B8%D0%BA%20%D0%BF%D1%8C%D0%B5%D1%82%20%D0%BC%D0%BE%D0%BB%D0%BE%D0%BA%D0%BE&w=640&h=420&c=7", options: ["Кошка", "Собака", "Хомячок", "Попугай"], correctIndex: 0 }
-    ],
-
-    music: [
-      { id: "ms1", text: "Кто сидел в траве и был «совсем как огуречик зелёненький он был» в известной детской песенке?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%97%D0%B5%D0%BB%D0%B5%D0%BD%D1%8B%D0%B9%20%D0%BA%D1%83%D0%B7%D0%BD%D0%B5%D1%87%D0%B8%D0%BA%20%D0%B2%20%D1%82%D1%80%D0%B0%D0%B2%D0%B5%20%D0%BC%D1%83%D0%BB%D1%8C%D1%82%D0%B8%D0%BA&w=640&h=420&c=7", options: ["Кузнечик", "Лягушонок", "Крокодил", "Жучок"], correctIndex: 0 },
-      { id: "ms2", text: "Какого цвета вагон бежит, качается в песенке Крокодила Гены?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%93%D0%BE%D0%BB%D1%83%D0%B1%D0%BE%D0%B9%20%D0%B2%D0%B0%D0%B3%D0%BE%D0%BD%20%D0%BF%D0%BE%D0%B5%D0%B7%D0%B4%20%D0%B8%D0%B7%20%D0%BC%D1%83%D0%BB%D1%8C%D1%82%D0%B8%D0%BA%D0%B0&w=640&h=420&c=7", options: ["Голубой вагон", "Красный вагон", "Жёлтый вагон", "Зелёный вагон"], correctIndex: 0 },
-      { id: "ms3", text: "Где родилась ёлочка и где она росла в главной новогодней детской песенке?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%92%20%D0%BB%D0%B5%D1%81%D1%83%20%D1%80%D0%BE%D0%B4%D0%B8%D0%BB%D0%B0%D1%81%D1%8C%20%D0%B5%D0%BB%D0%BE%D1%87%D0%BA%D0%B0%20%D0%B7%D0%B8%D0%BC%D0%B0&w=640&h=420&c=7", options: ["В лесу", "В саду", "В магазине", "На клумбе"], correctIndex: 0 },
-      { id: "ms4", text: "Сколько весёлых гусей жили у бабуси («один серый, другой белый»)?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%94%D0%B2%D0%B0%20%D0%B2%D0%B5%D1%81%D0%B5%D0%BB%D1%8B%D1%85%20%D0%B3%D1%83%D1%81%D1%8F%20%D1%83%20%D0%B1%D0%B0%D0%B1%D1%83%D1%81%D0%B8&w=640&h=420&c=7", options: ["Два весёлых гуся", "Три гуся", "Десять гусей", "Один гусь"], correctIndex: 0 },
-      { id: "ms5", text: "Какая техника едет по полям и поёт «Дыр-дыр-дыр» в самой популярной песенке для малышей?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%A1%D0%B8%D0%BD%D0%B8%D0%B9%20%D1%82%D1%80%D0%B0%D0%BA%D1%82%D0%BE%D1%80%20%D0%BC%D1%83%D0%BB%D1%8C%D1%82%D0%B8%D0%BA%20%D0%BF%D0%B5%D1%81%D0%BD%D1%8F&w=640&h=420&c=7", options: ["Синий трактор", "Красный самолёт", "Жёлтый кораблик", "Белый поезд"], correctIndex: 0 },
-      { id: "ms6", text: "От чего станет всем светлей и проснётся в небе радуга согласно доброй песенке Крошки Енота?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9A%D1%80%D0%BE%D1%88%D0%BA%D0%B0%20%D0%95%D0%BD%D0%BE%D1%82%20%D1%83%D0%BB%D1%8B%D0%B1%D0%BA%D0%B0%20%D0%BC%D1%83%D0%BB%D1%8C%D1%82%D0%B8%D0%BA&w=640&h=420&c=7", options: ["От улыбки", "От конфетки", "От зарядки", "От дождика"], correctIndex: 0 },
-      { id: "ms7", text: "Про какую морскую семью поётся в вирусной детской песенке со словами «Ту-ру-ру-ру-ру»?", imageUrl: "https://tse2.mm.bing.net/th?q=Baby%20Shark%20%D0%B0%D0%BA%D1%83%D0%BB%D0%B5%D0%BD%D0%BE%D0%BA%20%D0%BC%D1%83%D0%BB%D1%8C%D1%82%D0%B8%D0%BA&w=640&h=420&c=7", options: ["Про семью акул (Baby Shark)", "Про дельфинов", "Про осьминожек", "Про крабиков"], correctIndex: 0 },
-      { id: "ms8", text: "На чём лежит и греется на солнышке Львёнок в мультфильме «Как Львёнок и Черепаха пели песню»?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9B%D1%8C%D0%B2%D0%B5%D0%BD%D0%BE%D0%BA%20%D0%B8%20%D1%87%D0%B5%D1%80%D0%B5%D0%BF%D0%B0%D1%85%D0%B0%20%D0%BD%D0%B0%20%D1%81%D0%BE%D0%BB%D0%BD%D1%8B%D1%88%D0%BA%D0%B5&w=640&h=420&c=7", options: ["Я на солнышке лежу (на песочке)", "На диване", "На облачке", "На дереве"], correctIndex: 0 },
-      { id: "ms9", text: "Какой музыкальный инструмент с чёрно-белыми клавишами есть во многих музыкальных школах?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9F%D0%B8%D0%B0%D0%BD%D0%B8%D0%BD%D0%BE%20%D1%80%D0%BE%D1%8F%D0%BB%D1%8C%20%D0%BA%D0%BB%D0%B0%D0%B2%D0%B8%D1%88%D0%B8&w=640&h=420&c=7", options: ["Пианино (рояль)", "Барабан", "Скрипка", "Труба"], correctIndex: 0 },
-      { id: "ms10", text: "По какому круглому музыкальному инструменту стучат двумя деревянными палочками, отбивая ритм?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%94%D0%B5%D1%82%D1%81%D0%BA%D0%B8%D0%B9%20%D0%B1%D0%B0%D1%80%D0%B0%D0%B1%D0%B0%D0%BD%20%D1%81%20%D0%BF%D0%B0%D0%BB%D0%BE%D1%87%D0%BA%D0%B0%D0%BC%D0%B8&w=640&h=420&c=7", options: ["По барабану", "По гитаре", "По дудочке", "По арфе"], correctIndex: 0 },
-      { id: "ms11", text: "Что танцевали маленькие утята в самом весёлом детском танце на праздниках?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%96%D0%B5%D0%BB%D1%82%D1%8B%D0%B5%20%D1%83%D1%82%D1%8F%D1%82%D0%B0%20%D1%82%D0%B0%D0%BD%D1%86%D1%83%D1%8E%D1%82&w=640&h=420&c=7", options: ["Танец маленьких утят («Кря-кря-кря»)", "Вальс", "Балет", "Танго"], correctIndex: 0 },
-      { id: "ms12", text: "На каком сказочном острове из песенки «Чунга-Чанга» жить так легко и просто, жуя кокосы и бананы?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%A7%D1%83%D0%BD%D0%B3%D0%B0%20%D0%A7%D0%B0%D0%BD%D0%B3%D0%B0%20%D1%87%D1%83%D0%B4%D0%BE%20%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B2%20%D0%BC%D1%83%D0%BB%D1%8C%D1%82%D0%B8%D0%BA&w=640&h=420&c=7", options: ["На чудо-острове Чунга-Чанга", "В Антарктиде", "На Луне", "В пустыне"], correctIndex: 0 }
-    ],
-
-    school: [
-      { id: "sc1", text: "Какой цвет получится, если смешать на палитре жёлтую и синюю краски?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%A1%D0%BC%D0%B5%D1%88%D0%B8%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B6%D0%B5%D0%BB%D1%82%D0%BE%D0%B9%20%D0%B8%20%D1%81%D0%B8%D0%BD%D0%B5%D0%B9%20%D0%BA%D1%80%D0%B0%D1%81%D0%BA%D0%B8%20%D0%B7%D0%B5%D0%BB%D0%B5%D0%BD%D1%8B%D0%B9&w=640&h=420&c=7", options: ["Зелёный", "Красный", "Фиолетовый", "Чёрный"], correctIndex: 0 },
-      { id: "sc2", text: "А какой яркий цвет получится, если смешать красную и жёлтую краски?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9E%D1%80%D0%B0%D0%BD%D0%B6%D0%B5%D0%B2%D0%B0%D1%8F%20%D0%BA%D1%80%D0%B0%D1%81%D0%BA%D0%B0%20%D0%BF%D0%B0%D0%BB%D0%B8%D1%82%D1%80%D0%B0&w=640&h=420&c=7", options: ["Оранжевый", "Синий", "Голубой", "Коричневый"], correctIndex: 0 },
-      { id: "sc3", text: "У какой геометрической фигуры вообще нет ни одного угла, и она катится как мячик или колесо?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9A%D1%80%D1%83%D0%B3%20%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D1%84%D0%B8%D0%B3%D1%83%D1%80%D0%B0%20%D0%B4%D0%BB%D1%8F%20%D0%B4%D0%B5%D1%82%D0%B5%D0%B9&w=640&h=420&c=7", options: ["У круга", "У квадрата", "У треугольника", "У прямоугольника"], correctIndex: 0 },
-      { id: "sc4", text: "Сколько углов и сторон у фигуры, которая называется «треугольник»?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%A2%D1%80%D0%B5%D1%83%D0%B3%D0%BE%D0%BB%D1%8C%D0%BD%D0%B8%D0%BA%20%D1%84%D0%B8%D0%B3%D1%83%D1%80%D0%B0%20%D0%B4%D0%BB%D1%8F%20%D0%B4%D0%B5%D1%82%D0%B5%D0%B9&w=640&h=420&c=7", options: ["Три угла", "Четыре угла", "Пять углов", "Ни одного"], correctIndex: 0 },
-      { id: "sc5", text: "Сколько пальчиков на одной руке у человека?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9B%D0%B0%D0%B4%D0%BE%D1%88%D0%BA%D0%B0%20%D0%BF%D1%8F%D1%82%D1%8C%20%D0%BF%D0%B0%D0%BB%D1%8C%D1%86%D0%B5%D0%B2%20%D0%B4%D0%B5%D1%82%D1%81%D0%BA%D0%B0%D1%8F&w=640&h=420&c=7", options: ["Пять пальцев", "Три пальца", "Десять пальцев", "Семь пальцев"], correctIndex: 0 },
-      { id: "sc6", text: "Посчитай: у Маши было 2 яблока, и мама дала ей ещё 2 яблока. Сколько всего яблок стало у Маши?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%A7%D0%B5%D1%82%D1%8B%D1%80%D0%B5%20%D0%BA%D1%80%D0%B0%D1%81%D0%BD%D1%8B%D1%85%20%D1%8F%D0%B1%D0%BB%D0%BE%D0%BA%D0%B0&w=640&h=420&c=7", options: ["4 яблока", "3 яблока", "5 яблок", "2 яблока"], correctIndex: 0 },
-      { id: "sc7", text: "С какой самой первой буквы начинается русский алфавит (Азбука)?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%91%D1%83%D0%BA%D0%B2%D0%B0%20%D0%90%20%D0%B0%D0%B7%D0%B1%D1%83%D0%BA%D0%B0%20%D0%B4%D0%BB%D1%8F%20%D0%B4%D0%B5%D1%82%D0%B5%D0%B9&w=640&h=420&c=7", options: ["С буквы «А»", "С буквы «Я»", "С буквы «Б»", "С буквы «М»"], correctIndex: 0 },
-      { id: "sc8", text: "А какая буква стоит в самом-самом конце русского алфавита?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%91%D1%83%D0%BA%D0%B2%D0%B0%20%D0%AF%20%D0%B0%D0%BB%D1%84%D0%B0%D0%B2%D0%B8%D1%82&w=640&h=420&c=7", options: ["Буква «Я»", "Буква «Ю»", "Буква «Э»", "Буква «Ъ»"], correctIndex: 0 },
-      { id: "sc9", text: "Сколько лапок у одного обычного пушистого котёнка?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%A0%D1%8B%D0%B6%D0%B8%D0%B9%20%D0%BA%D0%BE%D1%82%D0%B5%D0%BD%D0%BE%D0%BA%20%D1%81%D0%B8%D0%B4%D0%B8%D1%82%20%D0%BB%D0%B0%D0%BF%D0%BA%D0%B8&w=640&h=420&c=7", options: ["4 лапки", "2 лапки", "6 лапок", "8 лапок"], correctIndex: 0 },
-      { id: "sc10", text: "Какое число идёт при счёте сразу после числа 9?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%A7%D0%B8%D1%81%D0%BB%D0%BE%2010%20%D1%86%D0%B8%D1%84%D1%80%D1%8B%20%D0%B4%D0%BB%D1%8F%20%D0%B4%D0%B5%D1%82%D0%B5%D0%B9&w=640&h=420&c=7", options: ["10 (Десять)", "8 (Восемь)", "7 (Семь)", "12 (Двенадцать)"], correctIndex: 0 },
-      { id: "sc11", text: "Как называется фигура, у которой все 4 стороны одинаковые и 4 ровных угла, как у кубика?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%9A%D0%B2%D0%B0%D0%B4%D1%80%D0%B0%D1%82%20%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D1%84%D0%B8%D0%B3%D1%83%D1%80%D0%B0&w=640&h=420&c=7", options: ["Квадрат", "Круг", "Овал", "Треугольник"], correctIndex: 0 },
-      { id: "sc12", text: "Какого цвета получается краска, если в красный цвет добавить белую краску?", imageUrl: "https://tse2.mm.bing.net/th?q=%D0%A0%D0%BE%D0%B7%D0%BE%D0%B2%D1%8B%D0%B9%20%D1%86%D0%B2%D0%B5%D1%82%20%D0%BA%D1%80%D0%B0%D1%81%D0%BA%D0%B8&w=640&h=420&c=7", options: ["Розового", "Чёрного", "Зелёного", "Синего"], correctIndex: 0 }
+    weird_facts: [
+      {
+        id: "wf1",
+        text: "Сколько сердец перекачивают кровь в теле обычного осьминога?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Octopus+underwater+tentacles&w=640&h=420&c=7",
+        options: ["Одно", "Два", "Три сердца", "Четыре"],
+        correctIndex: 2
+      },
+      {
+        id: "wf2",
+        text: "Какой единственный натуральный продукт питания, найденный археологами в древнеегипетских гробницах, никогда не портится со временем?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Natural+honey+jar+honeycomb&w=640&h=420&c=7",
+        options: ["Оливковое масло", "Натуральный мед", "Пшеница", "Вяленое мясо"],
+        correctIndex: 1
+      },
+      {
+        id: "wf3",
+        text: "Какое животное производит экскременты идеальной кубической формы, чтобы они не скатывались с камней и бревен?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Wombat+cube+poop+australia&w=640&h=420&c=7",
+        options: ["Вомбат", "Коала", "Утконос", "Кенгуру"],
+        correctIndex: 0
+      },
+      {
+        id: "wf4",
+        text: "Какая птица является единственной в мире, способной летать задом наперед и зависать в воздухе, делая до 80 взмахов крыльями в секунду?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Hummingbird+flying+flower+nectar&w=640&h=420&c=7",
+        options: ["Стриж", "Колибри", "Зимородок", "Ласточка"],
+        correctIndex: 1
+      },
+      {
+        id: "wf5",
+        text: "Какое морское млекопитающее спит с одним открытым глазом и бодрствующей половиной мозга, чтобы не утонуть и следить за опасностью?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Dolphin+swimming+ocean+eye&w=640&h=420&c=7",
+        options: ["Дельфин", "Тюлень", "Морж", "Морской лев"],
+        correctIndex: 0
+      },
+      {
+        id: "wf6",
+        text: "Какой цвет на самом деле имеет кожа белого полярного медведя под его густой белой шерстью?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Polar+bear+snow+arctic&w=640&h=420&c=7",
+        options: ["Розовый", "Черный", "Белый", "Серый"],
+        correctIndex: 1
+      },
+      {
+        id: "wf7",
+        text: "Какой орган хамелеона может вытягиваться на расстояние, превышающее длину всего его туловища, менее чем за долю секунды?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Chameleon+tongue+catching+insect&w=640&h=420&c=7",
+        options: ["Хвост", "Язык", "Передняя лапа", "Гребень"],
+        correctIndex: 1
+      },
+      {
+        id: "wf8",
+        text: "Сколько зубов может смениться в пасти большой белой акулы в течение всей ее жизни?",
+        imageUrl: "https://tse2.mm.bing.net/th?q=Great+white+shark+teeth+jaw&w=640&h=420&c=7",
+        options: ["Около 100", "Около 500", "Более 20 000 – 30 000", "Зубы никогда не меняются"],
+        correctIndex: 2
+      }
     ]
   },
 
   getCategories: function(count) {
     count = (count !== undefined && count !== null) ? count : 6;
-    var shuffled = this.categories.slice().sort(function() { return 0.5 - Math.random(); });
+    var shuffled = this.categories.slice().sort(function() {
+      return 0.5 - Math.random();
+    });
     return shuffled.slice(0, count);
   },
 
   getQuestions: function(categoryId, count, excludeIds) {
     count = (count !== undefined && count !== null) ? count : 4;
     excludeIds = Array.isArray(excludeIds) ? excludeIds : [];
-    var list = this.items[categoryId] || this.items['ru_cartoons'] || [];
+    var list = this.items[categoryId] || this.items['games_main'] || [];
     var available = list.filter(function(q) {
       return excludeIds.indexOf(q.id) === -1;
     });
     if (available.length < count) {
       available = list; // сброс пула, если вопросы категории исчерпаны
     }
-    var shuffled = available.slice().sort(function() { return 0.5 - Math.random(); });
-    return shuffled.slice(0, count);
+
+    var shuffled = available.slice().sort(function() {
+      return 0.5 - Math.random();
+    });
+
+    var selected = shuffled.slice(0, count);
+
+    // Алгоритмическое перемешивание вариантов (Fisher-Yates) и пересчет correctIndex
+    return selected.map(function(q) {
+      var originalCorrectText = q.options[q.correctIndex !== undefined ? q.correctIndex : 0];
+      var shuffledOptions = q.options.slice();
+      for (var i = shuffledOptions.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var temp = shuffledOptions[i];
+        shuffledOptions[i] = shuffledOptions[j];
+        shuffledOptions[j] = temp;
+      }
+      var newCorrectIndex = shuffledOptions.indexOf(originalCorrectText);
+      return {
+        id: q.id,
+        text: q.text,
+        imageUrl: q.imageUrl,
+        options: shuffledOptions,
+        correctIndex: newCorrectIndex >= 0 ? newCorrectIndex : 0
+      };
+    });
   }
 };
